@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16言語の設計くらべ</title>
+<meta name="description" content="世界の16言語を「設計」として比べる図解。読みやすさ、書きやすさ、発音、母語との距離、気候と地域の影響をサンキー図で見られます。">
+<meta property="og:title" content="16言語の設計くらべ">
+<meta property="og:description" content="世界の16言語を「設計」として比べる図解。読みやすさ、書きやすさ、発音、母語との距離、気候と地域の影響をサンキー図で見られます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rimgo.github.io/world-languages-map/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Noto+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181c);--ink:light-dark(#17191c,#f1f1ee);--sub:light-dark(#555b63,#b2b7be);--line:light-dark(#d9dce0,#363b42);--soft:light-dark(#f3f2ee,#1f2328);--p:light-dark(#c8372d,#e2574c);--o:light-dark(#1f5fbf,#4b8be8);--f:light-dark(#b98500,#c99310);--minus:light-dark(#9aa0a8,#737a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,50px);line-height:1.2;font-weight:900}h2{font-size:clamp(24px,3.4vw,34px);line-height:1.3;font-weight:900}h3{font-size:18px;line-height:1.45}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.soft{background:var(--soft)}
+.lead{max-width:44em;margin-top:12px}.note{font-size:14px;color:var(--sub);max-width:54em;margin-top:14px}
+.p{--c:var(--p)}.o{--c:var(--o)}.f{--c:var(--f)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:16px}.key span::before,.dot::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pre{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}a{color:inherit}svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-family:"Zen Kaku Gothic New","Noto Sans","Noto Sans Ethiopic","Noto Sans Devanagari","Noto Sans KR","Hiragino Sans","Noto Sans CJK JP",sans-serif}
+.tip{min-height:4.8em;padding:12px 16px;background:var(--bg);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.cup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cup div{color:#fff;padding:clamp(10px,1.7vw,22px) clamp(8px,2vw,26px)}.cup .p{background:#c8372d}.cup .o{background:#1f5fbf}.cup .f{background:#e2a90c;color:#1c1500}
+.cup b{display:block;font-size:clamp(20px,3.8vw,42px);line-height:1.35;font-weight:900;white-space:nowrap;font-family:"Zen Kaku Gothic New","Noto Sans","Noto Sans Ethiopic","Noto Sans Devanagari","Noto Naskh Arabic","Hiragino Sans",sans-serif}.cup span{font-size:13px;line-height:1.4;display:block}
+</style>
+<header class="band" style="padding-bottom:26px"><div class="in"><h1>日本語の点を下げているのは、言葉より文字</h1>
+<p class="lead">16言語を文字と言葉に分けて採点すると、日本語は言葉では2位グループ、文字では15位でした。下は、同じ「コーヒー」を指す16の単語です。</p>
+<div class="key"><span class="p">後ろに付ける印で役割を示す</span><span class="o">おもに語順で役割を示す</span><span class="f">語の形で役割を示す</span></div></div></header>
+<div class="cup" id="hero"></div>
+<style>nav{display:flex;gap:6px 22px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}nav a{padding:9px 0;white-space:nowrap}</style>
+<nav class="scroll" aria-label="ページ内の見出し"><a href="#score">採点表</a><a href="#each">1言語ずつ</a><a href="#sound">母音と子音</a><a href="#dist">母語との距離</a><a href="#flow">サンキー図</a><a href="#env">気候と地域</a><a href="#think">考察</a></nav>
+
+<style>
+.sc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 44px;margin-top:10px;align-items:start}.find p{margin-top:4px;font-size:15px}.find div+div{margin-top:20px}
+@media(max-width:800px){.sc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>言語の差は、文字のほうが大きく開く</h2>
+<div class="pre" id="sm"><button data-m="0">文字と言葉</button><button data-m="1">読むと書く（実測）</button><button data-m="2">設計と広まり</button></div>
+<div class="sc"><div><svg id="scat" role="img" aria-label="16言語の散布図"></svg><p class="note" id="sn" style="margin-top:6px"></p></div>
+<div class="find" id="find"></div></div></div></section>
+
+<style>
+.hm{display:grid;grid-template-columns:minmax(6.6em,1.5fr) repeat(6,minmax(0,1fr)) minmax(3.4em,1fr);gap:2px;margin-top:22px;font-size:15px}
+.hm>*{padding:9px 6px;text-align:center}.hm .h{font-size:13px;line-height:1.3;font-weight:700;align-self:end}.hm .l{text-align:left;padding-left:0;font-weight:700;white-space:nowrap}.hm .t{font-weight:900;font-size:18px;padding-block:6px}
+.sh{display:none}.w{display:grid;grid-template-columns:7.2em minmax(0,1fr) 1.5em;gap:10px;align-items:center;min-height:44px}.w input{width:100%;height:44px;accent-color:var(--ink);margin:0}#ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+@media(max-width:700px){.fu{display:none}.sh{display:inline}.hm{font-size:14px;grid-template-columns:7.2em repeat(6,minmax(0,1fr)) 2.6em}.hm>*{padding-inline:0}.hm .l{font-size:13px;letter-spacing:-.06em}.hm .l .dot::before{width:9px;height:9px;margin-right:3px}.hm .t{font-size:16px}#ws{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft"><div class="in"><h2 id="score">6つの観点の採点表</h2><p class="lead">5点満点。各観点は3項目の平均です。重みを変えると総合点と順位が並び替わります。</p>
+<div class="pre" id="pre"></div><div class="hm" id="hm"></div><div id="ws" style="margin-top:18px"></div>
+<p class="note">公的な指標ではなく、このページで付けた評価です。0.3点ほどの差は採点の揺れの範囲で、上位3言語の順位に意味はありません。18項目のうち8項目が文字に関わるため、つづりの新しい言語が上に来やすい採点です。</p></div></section>
+
+<style>
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px;margin-top:14px;align-items:start}
+.rw{padding:11px 0;border-bottom:1px solid var(--line)}.rw div{display:flex;justify-content:space-between;gap:10px;font-weight:700}.rw p{font-size:14px;line-height:1.6}.rw small{font-size:13px;color:var(--sub);display:block;line-height:1.5;margin-top:2px}
+@media(max-width:860px){.one{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2 id="each">1言語ずつ見る</h2><div class="pre" id="tabs"></div>
+<div class="one"><div id="rows"></div><div><h3 id="skh"></h3><svg id="sk1" style="margin-top:14px" role="img" aria-label="設計の選択から6つの観点への影響"></svg><p class="tip" id="t1" style="background:var(--soft)" aria-live="polite"></p><p class="note">色つきの帯は強み、灰色は弱み。太さは影響の大きさを3段階で表したもので、測定値ではありません。</p></div></div></div></section>
+
+<style>
+.ipa{font-family:"Noto Sans","Charis SIL","DejaVu Sans",sans-serif}.snd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:18px;align-items:start}@media(max-width:860px){.snd{grid-template-columns:minmax(0,1fr)}}
+.big3{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:12px}.big3 span{font-size:14px}.big3 strong{font-size:36px;line-height:1.1;margin-right:5px}
+.new{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.new span{border:1.5px solid var(--c);border-radius:5px;padding:2px 9px;font-size:17px}
+.syl{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;align-items:center;margin-top:7px;font-size:14px}.syl div{display:flex;gap:3px}.syl i{width:clamp(16px,4.6vw,24px);height:18px;background:var(--c);border-radius:3px}.syl i.v{background:var(--ink)}.syl .l{justify-content:flex-end;width:calc(4*(clamp(16px,4.6vw,24px) + 3px));flex:none}
+.stk{display:flex;gap:2px}.stk i{min-width:0}.stk i+i{background:var(--ink)}
+.gr{display:grid;gap:3px;margin-top:12px;text-align:center;font-size:18px}.gr>*{padding:8px 2px;background:color-mix(in srgb,var(--c) 14%,var(--bg))}.gr .t{background:none;font-size:13px;font-weight:700;align-self:center;padding:2px;line-height:1.3}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:22px}.trio p{font-size:15px;margin-top:10px}@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:20px"><div class="in"><h2 id="sound">母音と子音</h2><p class="lead">言語を選ぶと、その言語の発音だけを表示します。ほかの場所の言語の選択とも連動します。</p><div class="pre" id="vt"></div></div></section>
+<div id="s1">
+<section class="band soft"><div class="in"><h2 id="vh"></h2><p class="lead" id="vx"></p><div class="big3" id="vn"></div>
+<div class="snd"><div><h3>母音の位置</h3><svg id="vow" style="margin-top:12px" role="img" aria-label="母音図"></svg><button id="ring" style="margin-top:8px">日本語の5母音を重ねる</button></div>
+<div><h3>子音：出す場所から、出し方へ</h3><svg id="sk3" style="margin-top:12px" role="img" aria-label="子音の場所と出し方"></svg><p class="tip ipa" id="t3" aria-live="polite"></p></div></div></div></section>
+<section class="band"><div class="in"><h2 id="uh"></h2><div class="cs n6" id="use" style="margin-top:20px"></div><p class="note" id="nouse"></p>
+<div class="snd" style="margin-top:34px"><div><h3 id="nh"></h3><div class="new ipa" id="nw"></div><p class="note" id="nt"></p></div>
+<div><h3>1音節の最大の形</h3><div id="sy1" style="margin-top:12px"></div></div></div><div id="g1" class="snd"></div></div></section>
+</div>
+<div id="s2" hidden>
+<section class="band"><div class="in"><h2>16言語の比較：区別の予算をどこに使うか</h2><p class="lead">語を区別する手段は、母音、子音、長さ、高さ、音の並べ方の5つです。どの言語も全部は使わず、どこかに予算を寄せています。</p>
+<div class="sc"><div><svg id="cv" role="img" aria-label="16言語の子音の数と母音の数"></svg><p class="note" style="margin-top:6px">点線は世界562言語の子音数の平均22.7。母音は長短、鼻母音、二重母音も別々に数えています。数え方で変わるため、おおよその位置として見てください。</p></div>
+<div class="find"><div><h3>子音に寄せる：ロシア語、アムハラ語、アラビア語</h3><p>母音は5から7なのに、子音は28から34。アラビア語が短い母音を書かずに済むのは、子音が語の骨組みを担うからです。</p></div><div><h3>母音に寄せる：英語、ドイツ語、フランス語、ポルトガル語</h3><p>子音は平均並みで、母音が13から20。ラテン文字の母音は a e i o u の5つなので、記号や組み合わせつづりで補っています。</p></div><div><h3>どちらも少ない：日本語、スペイン語、インドネシア語</h3><p>聞き分けは楽ですが、1音節に入る情報が減ります。日本語は5つの母音に長短をつけて10に増やし（おばさん、おばあさん）、不足を補っています。</p></div></div></div></div></section>
+
+<section class="band"><div class="in"><h2>サンキー図：どの言語が、何で区別するか</h2><p class="lead">左の棒が長い言語ほど、多くの種類の区別を使います。日本語にない区別は、聞き落としやすい区別でもあります。</p><div class="pre" id="smt"></div><svg id="sk5" style="margin-top:14px" role="img" aria-label="言語と音の区別のつながり"></svg><p class="tip" id="t5" style="background:var(--soft)" aria-live="polite"></p></div></section>
+
+<section class="band soft"><div class="in"><h2>日本語話者にとっての新しい音</h2><div class="ev">
+<div><h3>新しく作り分ける音の数</h3><div class="key"><span style="--c:var(--sub)">左の帯：子音</span><span style="--c:var(--ink)">右の黒い帯：母音</span></div><div id="nb"></div><p>日本語の音で代用できないものを数えた目安です。スペイン語、スワヒリ語、アラビア語、ロシア語は母音の追加がゼロ。母音はそのまま使え、子音に集中できます。</p></div>
+<div><h3>1音節に子音を何個まで並べるか</h3><div id="sy"></div><p>黒が母音、左右の色が前後に並ぶ子音の最大数です（外来語を除く概形）。日本語話者が英語の strengths に母音を足してしまうのは、日本語の枠に子音の連続が入らないためです。</p></div></div></div></section>
+
+<section class="band"><div class="in"><h2>格子のように組まれた音がある</h2><div class="trio">
+<div class="p" data-g="tr"><h3>トルコ語：2×2×2の8母音</h3><div class="gr ipa" style="grid-template-columns:3.4em repeat(4,minmax(0,1fr))"><span class="t"></span><span class="t">前・平</span><span class="t">前・丸</span><span class="t">後・平</span><span class="t">後・丸</span><span class="t">狭い</span><span>i</span><span>ü</span><span>ı</span><span>u</span><span class="t">広い</span><span>e</span><span>ö</span><span>a</span><span>o</span></div><p>舌の前後、唇の丸め、口の開きの3つのスイッチで8通り。接尾辞の母音は直前の母音に合わせてスイッチを引き継ぎます。これが母音調和です。</p></div>
+<div class="p" data-g="hi"><h3>ヒンディー語：5か所×4通りの20子音</h3><div class="gr ipa" style="grid-template-columns:3.4em repeat(4,minmax(0,1fr))"><span class="t"></span><span class="t">無声</span><span class="t">無声＋息</span><span class="t">有声</span><span class="t">有声＋息</span><span class="t">のど側</span><span>क</span><span>ख</span><span>ग</span><span>घ</span><span class="t">硬口蓋</span><span>च</span><span>छ</span><span>ज</span><span>झ</span><span class="t">反り舌</span><span>ट</span><span>ठ</span><span>ड</span><span>ढ</span><span class="t">歯</span><span>त</span><span>थ</span><span>द</span><span>ध</span><span class="t">唇</span><span>प</span><span>फ</span><span>ब</span><span>भ</span></div><p>文字表もこの並び順です。五十音の「かさたなはまやらわ」は、このインド系の配列を受け継いだものとされます。</p></div>
+<div class="p" data-g="ko"><h3>韓国語：3段階の強さ</h3><div class="gr ipa" style="grid-template-columns:3.4em repeat(3,minmax(0,1fr))"><span class="t"></span><span class="t">平音</span><span class="t">激音（息）</span><span class="t">濃音（緊張）</span><span class="t">唇</span><span>ㅂ</span><span>ㅍ</span><span>ㅃ</span><span class="t">歯ぐき</span><span>ㄷ</span><span>ㅌ</span><span>ㄸ</span><span class="t">硬口蓋</span><span>ㅈ</span><span>ㅊ</span><span>ㅉ</span><span class="t">軟口蓋</span><span>ㄱ</span><span>ㅋ</span><span>ㄲ</span></div><p>濁る、濁らないではなく、息と緊張で3つに分けます。激音は画を足し、濃音は字を重ねるので、音の違いが字の形に見えます。</p></div></div></div></section>
+
+</div>
+
+<style>
+.dt{display:grid;grid-template-columns:minmax(6.6em,1.5fr) repeat(5,minmax(0,1fr)) minmax(3em,1fr);gap:2px;font-size:15px}.dt>*{padding:8px 4px;text-align:center}.dt .h{font-size:13px;font-weight:700}.dt button{min-height:40px;border:0;background:none;text-align:left;padding:0;font-weight:700;border-radius:3px;color:var(--ink)}.dt button[aria-pressed=true]{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.dt .t{font-weight:900;font-size:17px}
+.why{margin-top:12px}.why div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:700px){.dt{grid-template-columns:7.2em repeat(5,minmax(0,1fr)) 2.6em;font-size:14px}.dt>*{padding-inline:0}.dt button{font-size:13px;letter-spacing:-.06em}.dt button .dot::before{width:9px;height:9px;margin-right:3px}}
+</style>
+<section class="band soft"><div class="in"><h2 id="dist">母語との距離</h2><p class="lead">選んだ言語を母語とする人から見て、ほかの15言語がどれだけ遠いかを表示します。0が同じ、100が最も遠い状態です。</p>
+<div class="pre" id="dtabs"></div><h3 id="dh" style="font-size:22px;margin-top:20px"></h3><p class="lead" id="ds" style="margin-top:4px"></p><div class="pre" id="dms" aria-label="重視すること"></div>
+<div class="snd"><div><svg id="rad" role="img" aria-label="母語を中心にした距離の図"></svg></div><div><h3 id="wh"></h3><div class="why" id="why"></div></div></div>
+<div class="dt" id="dtb" style="margin-top:26px"></div>
+<div id="fsi" class="o" style="margin-top:34px"></div>
+<p class="note">このページのデータから計算した目安です。系統は語派と語族、文字は文字体系、文法は動詞の位置、役割の示し方、名詞の性、語形変化の4点、音は相手の言語の音のうち母語にない割合、語彙は共通する語の多さを私が見積もった値です。母語が英語の場合の順位は、米国務省の学習時間の順位とよく合います（順位相関0.81）。ほかの母語には同じ条件の実測がなく、確かめられていません。</p></div></section>
+
+<style>
+.lay{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px;margin-top:14px;background:var(--bg)}.lay>h3{background:var(--ink);color:var(--bg);padding:14px}.lay>h3 small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px}.cs>div{padding:14px;border:1px solid var(--line)}.cs strong{display:block;line-height:1.4}.cs p{font-size:14px;line-height:1.55;margin-top:2px}.cs .key{margin-top:8px;gap:2px 10px}
+@media(min-width:900px){.n3,.n6{grid-template-columns:repeat(3,minmax(0,1fr))}.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.lay{grid-template-columns:minmax(0,1fr)}.cs{grid-template-columns:minmax(0,1fr)}.cs>div{padding:11px 14px}}
+</style>
+
+
+<style>
+.al{display:grid;grid-template-columns:5em repeat(4,minmax(0,1fr));gap:2px;margin-top:14px;font-size:15px}.al>*{padding:9px 4px;text-align:center;font-weight:700;line-height:1.35}.al .n{text-align:left;font-size:13px}.al small{display:block;font-weight:400;font-size:13px}.al .c{color:#fff;background:#c8372d}@media(max-width:600px){.al{grid-template-columns:4.2em repeat(4,minmax(0,1fr));font-size:13px}.al>*{padding-inline:1px}}.al .q{background:#1f5fbf;color:#fff}
+.kin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:22px}.kin p{font-size:15px;margin-top:10px}@media(max-width:800px){.kin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>血筋が違っても似るし、兄弟でも離れる</h2><div class="kin">
+<div><h3>日本語・韓国語・トルコ語は、語族が別でも並びが同じ</h3><div class="al">
+<span class="n">日本語</span><span class="c">私は</span><span class="c">昨日</span><span class="c">その本を</span><span class="c">買った</span>
+<span class="n">韓国語</span><span class="c" lang="ko">나는</span><span class="c" lang="ko">어제</span><span class="c" lang="ko">그 책을</span><span class="c" lang="ko">샀다</span>
+<span class="n">トルコ語</span><span class="c" lang="tr">Ben</span><span class="c" lang="tr">dün</span><span class="c" lang="tr">kitabı</span><span class="c" lang="tr">aldım</span>
+<span class="n">英語</span><span class="q" lang="en">I<small>私は</small></span><span class="q" lang="en">bought<small>買った</small></span><span class="q" lang="en">the book<small>その本を</small></span><span class="q" lang="en">yesterday<small>昨日</small></span></div>
+<p>名詞の後ろに印を付け、動詞を最後に置く型です。共通の祖先を唱える2021年の研究がある一方、翌年に根拠不足とする反論が出ていて、決着していません。長い接触で似た可能性もあります。</p></div>
+<div class="o"><h3>ラテン語の兄弟4言語は、つづりの素直さが大きく違う</h3><div id="rom"></div><p>発音からつづりを当てる実験の正答率です。祖先は同じでも、フランス語だけが大きく離れます。発音が変わった後も古いつづりを残したためで、設計を決めるのは血筋より、いつ、どう文字を整えたかです。</p></div></div></div></section>
+
+<section class="band soft"><div class="in"><h2 id="flow">サンキー図：語派から設計へ</h2><p class="lead">帯の太さは総話者数です。右端を8つの設計の違いに切り替えると、同じ語派がどう散らばり、別の語派がどこで合流するかがわかります。</p>
+<div class="pre" id="s3"></div><svg id="sk2" style="margin-top:14px" role="img" aria-label="語派、言語、設計のつながり"></svg><p class="tip" id="t2" aria-live="polite"></p><div class="why" id="t2d"></div>
+<p class="note">ゲルマン、ロマンス、スラブ、インドの4語派は、すべて印欧（インド・ヨーロッパ）語族に属します。セム語派はアフロ・アジア語族です。複数の言語を話す人は各言語で数えられるため、合計は人口ではありません。</p></div></section>
+
+<section class="band"><div class="in"><h2>一杯の「コーヒー」が見せる、音の設計</h2><p class="lead">アラビア語の qahwa は、借りた言語の音に合わせて姿を変えました。原語の h と w が v になり、f になり、f を持たない言語では p や h に置き換わります。借用語は、その言語が使える音の一覧表です。</p><svg id="sk6" style="margin-top:20px" role="img" aria-label="コーヒーという語の伝わり方"></svg><p class="tip" id="t6" style="background:var(--soft)" aria-live="polite"></p>
+<p class="note">借用の経路には諸説あり、代表的な説明でまとめています。エチオピアのアムハラ語だけは、飲み物の発祥地として別の語 buna を使います。</p></div></section>
+
+<style>
+.kt{display:flex;flex-wrap:wrap;gap:2px;margin-top:14px}.kt div{flex:1 1 130px;padding:12px 14px;background:var(--bg)}.kt b{display:block;font-size:24px;line-height:1.4}.kt span{font-size:13px;color:var(--sub)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin-top:20px}.lv h3{padding-bottom:8px;border-bottom:3px solid var(--ink)}.lv p{font-size:15px;padding:12px 0;border-bottom:1px solid var(--line)}.lv b{display:block}@media(max-width:800px){.lv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2 id="env">気候と地域：言葉は何に運ばれたか</h2><p class="lead">気候や地形が単語や文法を直接つくった証拠は、まだ弱いままです。一方、人と物が動く道を決めることで、どの言葉がどこへ流れ込むかには大きく影響しました。</p>
+<div class="pre" id="etabs"></div><div class="snd"><div><h3>環境 → 運んだ力 → 言語</h3><svg id="sk4" style="margin-top:12px" role="img" aria-label="環境、運んだ力、言語のつながり"></svg><p class="tip" id="t4" style="background:var(--soft)" aria-live="polite"></p></div>
+<div><h3 id="eh"></h3><div class="why" id="ew"></div></div></div>
+<p class="note">選んだ言語の流れだけに色が付きます。各言語の主な要因を1つか2つに絞った整理で、帯の太さに量の意味はありません。</p></div></section>
+<section class="band soft"><div class="in"><h2>「本」という語は、隊商路と季節風に乗った</h2><p class="lead">アラビア語の kitāb は、イスラムの学問と交易とともに、語族の違う4言語へ入りました。季節風は半年ごとに向きを変えるので、アラビア、インド、東アフリカ、東南アジアの間を帆船で往復できました。</p>
+<div class="kt"><div><b lang="ar">كتاب</b><span>kitāb　アラビア語（セム）</span></div><div><b lang="tr">kitap</b><span>トルコ語（テュルク）</span></div><div><b lang="hi">किताब</b><span>kitāb　ヒンディー語（インド）</span></div><div><b lang="sw">kitabu</b><span>スワヒリ語（バントゥー）</span></div><div><b lang="id">kitab</b><span>インドネシア語。聖典など。普通の本はオランダ語由来の buku</span></div></div></div></section>
+<section class="band"><div class="in"><h2>寒い土地ほど子音が重なる、は本当か</h2><div class="pre" id="lm"><button data-l="0">16言語すべて</button><button data-l="1">欧州の7言語を除く</button></div>
+<div class="sc"><div><svg id="lat" role="img" aria-label="緯度と1音節の子音数"></svg></div><div class="find" id="lf"></div></div>
+<p class="note">緯度は各言語のおおよその発祥地または中心地の値です。1音節の子音数は「母音と子音」と同じ概形を使っています。</p></div></section>
+<section class="band soft"><div class="in"><h2>気候と言語の説は、どこまで確かか</h2><div class="lv">
+<div><h3>支持が比較的強い</h3><p><b>暖かく雨の多い土地ほど、言語の数が多い</b>年間を通じて食料を得やすいと、小さな集団で暮らせるためと説明されます。地形による隔たりより、気候の影響のほうが強く出ました（2019年）。</p><p><b>稲作が日本語を運んだ</b>日本語と琉球諸語の系統樹は、朝鮮半島から来た稲作民とともに広がったという説に合います（2011年）。</p></div>
+<div><h3>議論が続いている</h3><p><b>湿った土地で声調が育つ</b>乾いた空気では声の高さを保ちにくい、という説です（2015年）。統計の扱いに強い批判があります。</p><p><b>高地で放出音が育つ</b>気圧が低いと出しやすい、という説です（2013年）。エチオピア高原のアムハラ語には当てはまりますが、チベットには放出音がありません。</p><p><b>暖かく木の多い土地では子音が減る</b>関係は見つかりましたが、説明できるのは差の約2割です（2015年）。</p><p><b>バントゥー諸語の南下は気候で開けた草原を通った</b>2015年の研究はそう示し、2022年の研究はそれより早い熱帯雨林の横断を示しました。</p></div>
+<div><h3>大規模な検証で支持されなかった</h3><p><b>第二言語話者が多いと、文法が簡単になる</b>1,314言語を調べた2023年の研究では、その傾向は見つかりませんでした。文法の複雑さは、系統と地理的な近さのほうでよく説明できました。</p></div></div></div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:22px}.ev p{font-size:15px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center;margin-top:7px;font-size:14px}.bar i{display:block;height:16px;background:var(--c);border-radius:0 4px 4px 0;min-width:2px}
+@media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft"><div class="in"><h2>設計の外で働く力</h2><div class="ev" id="ev"></div></div></section>
+
+<style>.th{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:22px}.th p{font-size:15px;margin-top:6px}@media(max-width:700px){.th{grid-template-columns:minmax(0,1fr)}}ol{padding-left:1.4em;font-size:14px;overflow-wrap:anywhere}li{margin:6px 0}</style>
+<section class="band"><div class="in"><h2 id="think">考察：言語は何と引き換えに何を得たか</h2><div class="th">
+<div><h3>日本語は、話し言葉としては素直な部類</h3><p>音の種類が少なく、不規則な動詞もごくわずかで、語順も自由です。言葉の点は4.0で、インドネシア語、スワヒリ語と並びます。難しいという評判の多くは、3種の文字と複数の読みから来ています。</p></div>
+<div><h3>上位3言語は、どれも近代に標準形を整えた</h3><p>トルコ語は1928年にアラビア文字からラテン文字へ切り替え、インドネシア語とスワヒリ語も20世紀に標準のつづりを定めました。言葉は設計しにくくても、文字は作り直せます。</p></div>
+<div><h3>交易で広まった言語と、制度で広まった言語</h3><p>話者の多くが第二言語話者という点は、スワヒリ語、インドネシア語、英語、フランス語に共通します。しかし設計点は前の2つだけが高い。ただし、第二言語話者が多いと文法が簡単になるという説は、1,314言語を調べた2023年の研究で支持されませんでした。2言語の簡素さは、共通語になったからではなく、もとの系統の性質に、20世紀のつづりの整備が重なった結果とも考えられます。</p></div>
+<div><h3>系統が教えるのは由来、設計が教えるのは使い勝手</h3><p>英語はゲルマン語派ですが、語彙の多くをラテン語やフランス語から借り、同じ語派のドイツ語とは文法も離れました。言語は親から受け継ぐ部分と、隣から借りる部分でできています。</p></div>
+<div><h3>簡単さは、消えずに別の場所へ移る</h3><p>活用のない中国語は文字と語順に、文字の少ない英語はつづりに、音の少ない日本語は同音語に負担が移りました。17言語の実測でも、話す速さと1音節の情報量は釣り合い、毎秒およそ39ビットにそろいます。</p></div>
+<div><h3>気候は言葉の形より、言葉の通り道をつくる</h3><p>季節風はアラビア語の語彙を東アフリカと東南アジアへ、草原はテュルク系の言葉をアナトリアへ運びました。どちらも、環境が語を変えたのではなく、誰と出会うかを決めた例です。</p></div>
+<div><h3>海と山は、入れ替わりを防ぎ、選ぶ余地を残した</h3><p>日本語は海、アムハラ語は高原に守られ、文法を保ったまま文字や宗教の言葉を取り入れました。征服の通り道にあった英語では、基本の語彙まで混ざりました。3言語だけの比較なので、見取り図として読んでください。</p></div>
+<div><h3>音の数が少ない言語は、別の区別で語を分ける</h3><p>日本語は長さと高低、中国語は声調、韓国語は息と緊張を使います。反対に、母音も子音も多いヒンディー語は、声調を持ちません。音の数だけでは、聞きとりやすさは決まりません。</p></div>
+<div><h3>同じ祖先の音が、別の音に育つ</h3><p>アラビア語ののどを狭める子音と、アムハラ語の放出音は、同じセム祖語の子音にさかのぼるとされます。文字だけでなく、音の設計も兄弟で枝分かれしています。</p></div>
+<div><h3>日本語話者が次に学ぶなら</h3><p>「母語との距離」では、韓国語、トルコ語、中国語の順に近くなります。並びが同じ韓国語とトルコ語、漢字が使える中国語に、つづりの素直なインドネシア語とスワヒリ語を加えた5つが候補です。文法の近さ、文字の近さ、つづりの素直さは、それぞれ別の近道です。発音の負担だけで見ると、インドネシア語とスワヒリ語が最も軽くなります。</p></div></div></div></section>
+<section class="band soft"><div class="in"><h2>対象の選び方・出典・限界</h2><p class="lead">日本語、英語、中国語に、話者数の上位からヒンディー語、スペイン語、アラビア語、フランス語、インドネシア語、ロシア語、文字の設計の対照として韓国語を加え、さらに参考記事に出てくるイタリア語、ポルトガル語、トルコ語、アムハラ語、スワヒリ語を加え、英語の兄弟としてドイツ語を足しました。ルーマニア語、キニヤルワンダ語、カザフ語、ウズベク語は、近い型の言語をすでに含むため外しています。</p><ol>
+<li>インターブックス「世界の言語 話者人口ランキング」（2026年12月23日更新、Ethnologue 2026 に基づく）。総話者数。<a href="https://www.interbooks.co.jp/news-room/world-languages-population-and-usage/">記事</a></li>
+<li>阪本義治「日本語は“孤独な言語”だった。世界の言語系統樹とコーヒーの言語地図」（2026年8月11日）。系統の見方とコーヒー産地の言語。話者数は推計とされているため、このページでは Ethnologue の値を使っています。<a href="https://note.com/baristatrainer/n/n55e0b587fab3">記事</a></li>
+<li>Ethnologue 2026 の母語・第二言語の内訳と、韓国語、イタリア語、アムハラ語の値。<a href="https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers">一覧</a></li>
+<li>Marjou (2021) OTEANN. つづりと発音の対応をAIに学ばせて測った正答率。日本語、ヒンディー語、インドネシア語、スワヒリ語、アムハラ語は対象外。<a href="https://arxiv.org/pdf/1912.13321">論文</a></li>
+<li>W3Techs. Webサイトの使用言語（2026年12月29日）。<a href="https://w3techs.com/technologies/history_overview/content_language/ms">統計</a></li>
+<li>米国務省 FSI の学習時間の目安。<a href="https://en.wikibooks.org/wiki/Wikibooks:Language_Learning_Difficulty_for_English_Speakers">一覧</a></li>
+<li>Coupé ほか (2019). 17言語の情報伝達速度、平均39.15ビット／秒。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6984970">論文</a></li>
+<li>Schiff, Saiegh-Haddad (2018). アラビア語の話し言葉と標準語の差が読みに与える影響。<a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2018.00356/full">論文</a></li>
+<li>日本語、韓国語、トルコ語などの共通祖先説：Robbeets ほか (2021) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8612925">論文</a>、反論の Tian ほか (2022) <a href="https://www.biorxiv.org/content/10.1101/2022.06.09.495471v1.full.pdf">論文</a></li>
+<li>コーヒーの語源：ウィクショナリー <a href="https://ja.wiktionary.org/wiki/koffie">koffie</a>、<a href="https://en.wiktionary.org/wiki/kahve">kahve</a></li>
+<li>トルコ語の文字改革 (1928) <a href="https://en.wikipedia.org/wiki/Turkish_alphabet_reform">解説</a>、エチオピア文字（基本231字）<a href="https://unicodefyi.com/series/writing-systems/ethiopic-geez">解説</a></li>
+<li>常用漢字表 (2010) <a href="https://www.weblio.jp/content/%E5%B8%B8%E7%94%A8%E6%BC%A2%E5%AD%97">解説</a>、通用规范汉字表 <a href="https://zh.wikisource.org/wiki/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8">原文</a></li><li>母音と子音の一覧：ウィキペディア英語版の各言語の音韻の項。<a href="https://en.wikipedia.org/wiki/Japanese_phonology">日本語</a>、<a href="https://en.wikipedia.org/wiki/English_phonology">英語</a>、<a href="https://en.wikipedia.org/wiki/Standard_Chinese_phonology">中国語</a>、<a href="https://en.wikipedia.org/wiki/Hindustani_phonology">ヒンディー語</a>、<a href="https://en.wikipedia.org/wiki/Spanish_phonology">スペイン語</a>、<a href="https://en.wikipedia.org/wiki/Modern_Standard_Arabic">アラビア語</a>、<a href="https://en.wikipedia.org/wiki/French_phonology">フランス語</a>、<a href="https://en.wikipedia.org/wiki/Indonesian_language">インドネシア語</a>、<a href="https://en.wikipedia.org/wiki/Russian_phonology">ロシア語</a>、<a href="https://en.wikipedia.org/wiki/Korean_phonology">韓国語</a>、<a href="https://en.wikipedia.org/wiki/Standard_German_phonology">ドイツ語</a>、<a href="https://en.wikipedia.org/wiki/Italian_phonology">イタリア語</a>、<a href="https://en.wikipedia.org/wiki/Portuguese_phonology">ポルトガル語</a>、<a href="https://en.wikipedia.org/wiki/Turkish_phonology">トルコ語</a>、<a href="https://en.wikipedia.org/wiki/Swahili_language">スワヒリ語</a>、<a href="https://en.wikipedia.org/wiki/Amharic">アムハラ語</a></li>
+<li>子音の数の世界平均：Maddieson, WALS <a href="https://wals.info/chapter/1">第1章</a></li><li>気候と言語の数：Hua ほか (2019) <a href="https://dx.doi.org/10.1038/s41467-019-09842-2">論文</a>。日本語と農耕：Lee, Hasegawa (2011) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3203502">論文</a></li>
+<li>湿度と声調：Everett ほか (2015) <a href="https://ui.adsabs.harvard.edu/abs/2015PNAS..112.1322E">要旨</a>、批判 <a href="https://core.ac.uk/download/210789329.pdf">論文</a>。高地と放出音：Everett (2013) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3680446">論文</a>、<a href="https://www.nbcnews.com/news/all/mountains-shape-sound-language-says-study-flna6c10299134">解説</a>。気候と子音：Maddieson, Coupé (2015) <a href="https://escholarship.org/uc/item/4zb5t7gm">論文</a></li>
+<li>バントゥー諸語の経路：Grollemund ほか (2015) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4629331">論文</a>、Koile ほか (2022) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9372543">論文</a>。第二言語話者と文法：Shcherbakova ほか (2023) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10431698">論文</a></li>
+<li>季節風とスワヒリ語 <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/101089/CMIO_003.pdf">論文</a>、<a href="https://blogs.loc.gov/maps/2022/04/winds-of-exchange-in-the-indian-ocean/">季節風の地図</a>。テュルク系の移動 <a href="https://en.wikipedia.org/wiki/Turkic_migration">解説</a></li></ol>
+<p class="note">子音には半母音（y、w など）を含め、中国語は3つ、韓国語は2つを出典の数に足しています。1音節に並ぶ子音の数は、一般的な記述をもとにした概形です。</p>
+<p class="note">「文字から音」「音から表記」の2項目は出典4の値を5段階に換算しました（90%以上=5、75%以上=4、50%以上=3、25%以上=2、それ未満=1）。アラビア語の「文字から音」だけは例外で、99.4%という値が母音記号つきのデータによるため、記号を省く日常の表記に合わせて2点にしています。対象外の5言語とその他の項目は、言語の構造からの判断です。「文字の点」は、読めるまでの早さ、語の切れ目、手書き、音から表記、入力、文字の数、文字から音、表記の統一の8項目の平均、「言葉の点」は「読む速さ」を除く残り9項目の平均です。アラビア語は現代標準語、中国語は普通話を指します。</p></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),AX=['読みやすさ','書きやすさ','聞きとりやすさ','覚えやすさ','一貫性','柔軟性'],SH=['読む','書く','聞く','記憶','一貫','柔軟'];
+const IT=[['読む速さ','読めるまでの早さ','語の切れ目'],['手書き','音から表記','入力'],['音の種類','同音語の区別','音の崩れにくさ'],['文字の数','語形変化','意味の推測'],['文字から音','文法の規則性','表記の統一'],['語順の自由さ','新語の取り込み','省略']];
+// id,名前,型,総,L2,族,文字,lang,文,注,点18,理由6,設計[名,[[軸,太さ,符号]..],理由]
+const L=[
+['en','英語','o',1493,1121,'印欧','ラテン文字','en','I bought a book yesterday','語順を変えると意味が崩れる。bought の gh は読まない',[4,3,5,5,2,5,2,4,2,5,4,2,2,2,4,2,5,2],['空白で語が切れる。つづりの不規則さで子どもの習得は遅い','26字で手書きも入力も軽い。つづりは語ごとに覚える','子音の連続と弱い母音が多く、語がつながって聞こえる','文字と活用は少ないが、heart と cardiac のように関連語が似ない','同じ ough が何通りにも読まれ、不規則動詞も多い','借用も品詞の転用も自由。語順と主語は省けない'],
+[['26文字',[[3,3,1],[1,3,1]],'文字はすぐ覚えられ、変換なしで書ける'],['空白で区切る',[[0,3,1]],'一語の範囲がひと目でわかる'],['古いつづり',[[4,3,-1],[1,2,-1],[0,1,-1]],'発音が変わってもつづりが残り、音とのずれが大きい'],['強勢と弱化',[[2,3,-1]],'弱い音が消えたりつながったりする'],['固定した語順',[[5,2,-1]],'並べ替えると意味が変わる'],['借用と転用',[[5,3,1],[3,2,-1]],'新語に強いが、関連語の形がばらばらになる']]],
+['zh','中国語','o',1183,194,'シナ・チベット','漢字','zh-Hans','我昨天买了一本书','動詞は変化せず、了 を足して完了を表す',[5,2,2,2,1,4,3,3,4,1,5,5,4,4,3,2,3,4],['短い字数に意味が詰まる。分かち書きがなく、習得に時間がかかる','忘れた字に代わりの書き方がない。実測でも音から字を当てる率は20%','声調で音節を増やす。二音節語にして同音語を避ける','字数は最多だが、活用がなく、合成語の意味は推測しやすい','一字一音が基本。簡体字と繁体字の差はある','主語を省ける。語順は固定で、外来語は当て字を選ぶ'],
+[['漢字だけの表記',[[0,2,1],[3,3,-1],[1,3,-1]],'意味は速く伝わるが、覚える量と書く負担が大きい'],['一字一音',[[4,3,1]],'読みが複数ある字は少数派'],['空白なし',[[0,2,-1]],'切れ目は読み手が判断する'],['声調',[[2,2,1],[2,1,-1]],'少ない音節を高低で区別する。慣れない耳には難しい'],['活用なし',[[3,2,1],[4,1,1]],'動詞の形を覚えなくてよい'],['漢字の合成語',[[3,2,1],[5,1,1]],'部品の意味から新語を推測できる']]],
+['hi','ヒンディー語','p',611,264,'印欧','インド系文字','hi','मैंने कल किताब ख़रीदी','कल は昨日にも明日にもなり、動詞の形で決まる',[4,3,5,3,4,3,2,4,4,4,3,4,4,3,3,4,5,4],['横線でつながった字が一語。結合文字の習得に時間がかかる','ほぼ音どおりに書けるが、結合文字と入力の手間がある','息を強く出す音、舌を反らす音など区別が細かい','文字表は発音の場所順に整理されている。名詞に性がある','つづりは素直。語末や語中の母音 a が落ちる点に注意','後置詞で役割を示し、サンスクリット、ペルシア語、英語から借りる'],
+[['音の順に並ぶ文字表',[[3,2,1],[4,2,1],[1,2,1]],'発音の仕組みに沿って字が並び、音と字がよく対応する'],['結合文字',[[0,1,-1],[1,2,-1]],'子音が重なると字の形が変わる'],['細かい子音の区別',[[2,3,-1]],'4種類の t や d を聞き分ける'],['後置詞',[[5,2,1]],'役割が示されるので語順を動かせる'],['性と活用',[[3,2,-1],[4,1,-1]],'名詞の性に動詞や形容詞が合わせる'],['多層の語彙',[[5,2,1]],'複数の言語から語を取り込める']]],
+['es','スペイン語','o',561,75,'印欧','ラテン文字','es','Ayer compré un libro','動詞の語尾だけで「私」とわかり、主語は要らない',[4,5,5,5,3,4,4,4,4,5,2,3,4,2,5,3,4,4],['つづりの規則が明快で、早い段階で読める','読むより書くほうが迷う。b と v が同じ音、h は読まない','母音は5つで安定。話す速さは速い','文字は少ないが、動詞の活用形が多い','読み方は規則的で、国をまたぐ正書法がある。活用は不規則形も多い','主語を省け、語順もある程度動かせる'],
+[['規則的なつづり',[[0,3,1],[4,3,1]],'つづりを見れば読み方がほぼ決まる'],['5つの母音',[[2,3,1]],'母音がはっきりして聞きとりやすい'],['同音のつづり',[[1,1,-1]],'b と v、h の有無で迷う'],['豊かな動詞活用',[[3,3,-1],[4,1,-1],[5,2,1]],'覚える形は多いが、主語を省ける'],['ラテン文字',[[1,3,1],[3,1,1]],'字が少なく入力も軽い']]],
+['ar','アラビア語','f',335,335,'アフロ・アジア','アラビア文字','ar','اشتريتُ كتابًا أمس','最初の1語に「私が買った」が入る。右から左へ読む',[3,2,5,4,4,4,3,4,3,4,1,4,2,2,3,4,3,4],['普段は短い母音を書かず、文脈から補って読む','続け字で速く書ける。位置によって字の形が変わる','のどの奥で出す音が独特。日常の話し言葉は地域ごとに大きく違う','k-t-b が「書く」に関わる語を生む。変化の型は多い','母音記号つきなら規則的。省くと同じつづりが何通りにも読める','語尾や動詞が役割を示し、語順の幅がある'],
+[['短い母音を省く',[[0,3,-1],[4,3,-1],[1,1,1]],'書くのは速いが、読むときに補う必要がある'],['語根と型',[[3,3,1],[5,1,1]],'3つの子音から関連語が広がり、意味を推測できる'],['多い語形変化',[[3,3,-1],[4,1,-1]],'人称、性、数、不規則な複数形がある'],['標準語と話し言葉',[[2,2,-1],[0,1,-1]],'家で話す言葉と、学校で読む言葉が違う'],['動詞に主語が入る',[[5,2,1]],'主語を省け、語順も動かせる']]],
+['fr','フランス語','o',334,258,'印欧','ラテン文字','fr','Hier, j’ai acheté un livre','j’ai は je と ai の縮まり。語末の文字は読まないことが多い',[4,3,5,5,2,4,3,2,2,5,2,3,4,2,5,2,4,2],['規則を覚えれば読める。読まない文字に慣れるまでが長い','実測の正答率は28%。同じ音に多くのつづりがある','語末が消え、次の語とつながる。同音語も多い','名詞の性と動詞の活用がある。英語と共通の語は多い','読みは規則的で、つづりの規範も強い。活用は不規則が多い','語順は固定で、主語の省略もできない'],
+[['読まない文字',[[1,3,-1],[0,1,-1]],'聞いてもつづりの末尾がわからない'],['読み方の規則',[[4,3,1],[0,2,1]],'つづりから発音へは規則が働く'],['語のつながり',[[2,3,-1]],'語の境目が音から消える'],['性と活用',[[3,3,-1],[4,1,-1]],'覚える形が多い'],['ラテン文字',[[1,2,1],[3,1,1]],'字が少なく入力も軽い'],['固定した語順',[[5,2,-1]],'主語も語順も省略や移動がしにくい']]],
+['id','インドネシア語','o',255,177,'オーストロネシア','ラテン文字','id','Kemarin saya membeli buku','動詞は時制で変わらず、kemarin（昨日）が時を示す',[4,5,5,5,5,5,4,4,4,5,4,4,4,4,4,3,5,4],['つづりが音にほぼ沿い、すぐ音読できる','聞いたとおりに書け、特別な記号もない','音節が単純で母音も安定している','時制、性、格の変化がない。接頭辞と接尾辞の使い分けは必要','e に2つの音がある以外は規則的。話し言葉は標準形と差がある','サンスクリット、アラビア語、オランダ語、英語から借用を重ねた'],
+[['音に沿うつづり',[[0,3,1],[1,3,1],[4,2,1]],'読むのも書くのも規則が少なくて済む'],['時制・性・格がない',[[3,3,1],[4,2,1]],'語の形を変えずに文を作れる'],['単純な音節',[[2,3,1]],'はっきり聞こえる'],['接辞で派生',[[3,1,-1],[5,1,1]],'一つの語から多くの語を作るが、使い分けは覚える'],['多言語からの借用',[[5,3,1]],'新語を取り込みやすい'],['語順で示す',[[5,1,-1]],'並べ替えの幅は狭い']]],
+['ru','ロシア語','f',210,77,'印欧','キリル文字','ru','Вчера я купил книгу','купил は男性が話す形。女性なら купила になる',[4,3,5,4,2,4,2,4,2,4,1,4,5,2,5,5,4,3],['33字はほぼ規則的。強勢の位置は普通は書かれない','弱い母音の書き分けで迷い、実測は41%','子音の連続と、強勢のない母音の弱化がある','6つの格と、対になる動詞の体を覚える','読みは規則的で表記も統一。文法は例外が多い','格が役割を示すので、強調に合わせて語順を変えられる'],
+[['6つの格',[[5,3,1],[3,3,-1],[4,2,-1]],'語順は自由になるが、語尾を大量に覚える'],['規則的な読み',[[4,3,1],[0,2,1]],'つづりから発音がほぼ決まる'],['母音の弱化',[[2,2,-1],[1,3,-1]],'弱い o が a のように聞こえ、書くとき迷う'],['子音の連続',[[2,2,-1]],'音節の種類が多い'],['接頭辞による派生',[[3,2,1],[5,1,1]],'共通の語幹から意味を推測できる']]],
+['de','ドイツ語','f',133,57,'印欧','ラテン文字','de','Gestern habe ich das Buch gekauft','動詞は2番目に置き、gekauft が文の最後に来る',[4,4,4,5,3,4,2,4,3,5,2,5,4,2,5,3,5,2],['つづりは規則的。長い複合語は切れ目を探しながら読む','実測は69%。同じ長母音に複数のつづりがある','子音が連続するが、母音は英語ほどぼやけない','4つの格と3つの性を覚える。複合語の意味は推測しやすい','つづりの規範は明快。複数形や動詞には不規則が多い','複合語で新語を次々作れる。動詞の位置は決まっている'],
+[['複合語',[[3,3,1],[5,2,1],[0,1,-1]],'Handschuh（手の靴＝手袋）のように意味が見える。長くなると読みにくい'],['格と性',[[3,3,-1],[4,2,-1]],'冠詞の形で役割を示すが、表を覚える必要がある'],['規則的なつづり',[[0,2,1],[4,3,1]],'見れば読み方がほぼわかる'],['動詞の位置の規則',[[5,2,-1]],'文の種類ごとに置き場所が決まる'],['子音の連続',[[2,2,-1]],'Strumpf のように子音が重なる']]],
+['it','イタリア語','o',66,6,'印欧','ラテン文字','it','Ieri ho comprato il libro','ho だけで「私」とわかり、主語は要らない',[4,5,5,5,5,4,4,4,5,5,2,3,3,2,5,3,4,4],['ほぼ見たまま読める。強勢の位置は語ごとに覚える','発音からつづりを当てる正答率は94.5%','語の多くが母音で終わり、はっきり聞こえる','文字は少ないが、動詞の活用と名詞の性がある','読みの実測は72%。強勢や e と o の開きが書かれないため','主語を省け、語順もある程度動く'],
+[['音に沿うつづり',[[0,3,1],[1,3,1]],'聞いた音をほぼそのまま書ける'],['母音で終わる語',[[2,3,1]],'語の終わりが聞きとりやすい'],['書かれない強勢',[[4,2,-1]],'どこを強く読むかは、つづりだけではわからないことがある'],['性と活用',[[3,3,-1],[4,1,-1],[5,2,1]],'覚える形は多いが、主語を省ける'],['ラテン文字',[[1,1,1],[3,1,1]],'字が少なく入力も軽い']]],
+['pt','ポルトガル語','o',269,18,'印欧','ラテン文字','pt','Ontem comprei o livro','スペイン語とよく似るが、鼻に抜ける母音がある',[4,4,5,5,4,4,3,4,2,5,2,3,4,2,4,3,4,4],['規則的に読める。記号で強勢や鼻音を示す','実測は76%。同じ音に複数のつづりがある','鼻母音があり、弱い母音が縮む。欧州の発音で特に強い','スペイン語と語彙が近い。動詞の活用は多い','ブラジルとポルトガルでつづりを寄せる協定がある','主語を省け、代名詞の位置は地域で違う'],
+[['記号つきのつづり',[[0,2,1],[4,2,1],[1,1,1]],'強勢と鼻音が目に見える'],['鼻母音と弱化',[[2,3,-1]],'書かれた母音が弱まって聞こえる'],['豊かな活用',[[3,3,-1],[4,1,-1],[5,2,1]],'覚える形は多いが、主語を省ける'],['ラテン文字',[[1,2,1],[3,1,1]],'字が少なく入力も軽い']]],
+['tr','トルコ語','p',94,7,'テュルク','ラテン文字','tr','Dün kitabı aldım','aldım の1語に「私が買った」が入る',[4,5,5,5,5,4,4,4,4,5,3,4,5,5,5,4,4,5],['1928年に音に合わせて作った文字。すぐ音読できる','聞いた音をほぼそのまま書ける。実測は95%','母音がはっきりしている。長い語は切れ目を追う','接尾辞の数は多いが、付け方は規則的','例外が少ない。母音の響きをそろえる規則が全体に働く','格の印で語順が動き、主語も省ける'],
+[['音に合わせた文字',[[0,3,1],[1,3,1],[4,3,1]],'一つの字がほぼ一つの音に当たる'],['規則的な接尾辞',[[4,2,1],[3,2,1],[3,2,-1]],'部品の意味は一定だが、覚える数は多い'],['母音の調和',[[2,2,1],[3,1,-1]],'語のまとまりが耳でわかる。接尾辞の形は使い分ける'],['格の印',[[5,3,1]],'役割が示されるので語順を動かせる'],['動詞に主語が入る',[[5,2,1]],'主語を言わなくてよい']]],
+['sw','スワヒリ語','o',95,91,'バントゥー','ラテン文字','sw','Jana nilinunua kitabu','ni-li-nunua が「私・過去・買う」の順に並ぶ',[4,5,5,5,5,5,5,4,4,5,3,4,5,4,4,3,5,4],['つづりが音に沿い、すぐ音読できる','聞いたとおりに書け、特別な記号もない','5つの母音と単純な音節。強勢は後ろから2番目で一定','名詞の組が多数あり、形容詞や動詞も合わせる','つづりも接頭辞の並びも規則的','アラビア語、ペルシア語、英語などから広く借りる'],
+[['音に沿うつづり',[[0,3,1],[1,3,1],[4,2,1]],'読むのも書くのも規則が少なくて済む'],['単純な音節',[[2,3,1]],'強勢の位置も一定で、語の区切りがわかりやすい'],['名詞クラス',[[3,3,-1],[4,1,1]],'組ごとに接頭辞が変わる。覚える量は多いが規則的'],['積み重ねる動詞',[[3,1,1],[5,2,1]],'主語や時制の部品を順に並べる'],['交易での借用',[[5,3,1]],'東アフリカの共通語として語を取り込んできた']]],
+['am','アムハラ語','p',78,39,'アフロ・アジア','エチオピア文字','am','ትናንት መጽሐፉን ገዛሁ','動詞は最後。ን が「を」の働きをする',[4,3,5,3,3,3,3,4,3,2,2,3,4,2,3,3,3,4],['母音まで書くので音読しやすい。基本の字は231と多い','同じ音の字が複数あり、つづりがゆれる','のどを閉じて強く出す子音がある。子音の長短も区別する','字は規則的に変形するが数が多い。動詞の型も複雑','子音の長短が書かれない以外は、読みが規則的','動詞が最後の並びが基本。主語は省ける'],
+[['子音に母音を付ける字',[[0,2,1],[4,2,1],[3,2,-1]],'音ははっきり書けるが、覚える形が多い'],['同じ音の字',[[1,2,-1],[4,1,-1]],'昔の音の区別が消え、字だけが残った'],['語根と型',[[3,2,-1],[4,1,-1]],'アラビア語と同じセム語派の仕組み。型の変化が多い'],['強く閉じる子音',[[2,2,-1]],'日本語にない区別がある'],['動詞に主語が入る',[[5,2,1]],'主語を言わなくてよい']]],
+['ja','日本語','p',126,2,'日琉','漢字とかな','ja','私は昨日本を買った','「昨日／本」か「昨／日本」かは、読む人が切り分ける',[4,3,4,3,3,3,5,2,4,2,3,4,2,4,2,5,4,5],['漢字とかなの切り替わりが目印。漢字の習得は長い','かなで書ける逃げ道がある。入力は変換が要る','音の種類は少なく明瞭。そのぶん同音語が多い','2,136の常用漢字と敬語。漢字語の意味は推測しやすい','一字に平均約2つの音訓、表記のゆれも多い。動詞の不規則は少ない','助詞のおかげで語順が自由。主語も省ける'],
+[['3種の文字',[[0,2,1],[3,3,-1],[4,2,-1]],'拾い読みしやすいが、覚える量と表記のゆれが増える'],['音読みと訓読み',[[4,3,-1],[3,1,1]],'読みは語ごとに決まる。訓読みは意味を教えてくれる'],['単純な拍',[[2,2,1],[2,2,-1],[1,1,1]],'はっきり聞こえるが、同音語が増える'],['助詞と活用',[[5,3,1],[4,1,1]],'役割が示され、不規則な動詞も少ない'],['省略と敬語',[[5,2,1],[3,1,-1]],'言い分けは豊かだが、後から学ぶ負担がある']]],
+['ko','韓国語','p',82,1,'朝鮮','ハングル','ko','나는 어제 책을 샀다','助詞と動詞の位置が、日本語とほぼ同じ並びになる',[4,5,4,4,4,5,3,3,2,5,2,4,5,3,4,5,4,5],['部品を音節の形に組み立てる。短期間で音読できる','音どおりに近く、変換なしで打てる','平音、激音、濃音の区別と、前後の音による変化がある','字母は少ないが、語尾と敬語の段階が多い','実測の正答率は97.5%。発音の変化は規則で説明できる','助詞で語順が動き、主語も省ける'],
+[['組み立て式の文字',[[0,3,1],[1,3,1],[3,2,1]],'字母を覚えれば、すべての音節が書ける'],['音との対応',[[4,3,1]],'つづりと発音の関係が規則的'],['音の変化',[[2,3,-1]],'前後の音で発音が変わる'],['助詞と語尾',[[5,3,1],[3,3,-1]],'表現の幅は広いが、語尾の数が多い'],['漢字語をハングルで書く',[[2,1,-1],[3,1,1]],'同音語は文脈で区別する。漢字を知れば推測が効く']]]];
+L.sort((a,b)=>b[3]-a[3]);
+const by=Object.fromEntries(L.map(l=>[l[0],l])),me=(k,I)=>I.reduce((t,i)=>t+by[k][10][i],0)/I.length,WI=[1,2,3,4,5,9,12,14],GI=[6,7,8,10,11,13,15,16,17],avg=Object.fromEntries(L.map(l=>[l[0],AX.map((_,i)=>(l[10][i*3]+l[10][i*3+1]+l[10][i*3+2])/3)]));
+const man=n=>n>=100?(n/100).toFixed(1)+'億':n+'00万';
+const CF={en:['coffee',''],zh:['咖啡','kāfēi'],hi:['कॉफ़ी','kŏfī'],es:['café',''],ar:['قهوة','qahwa'],fr:['café',''],id:['kopi',''],ru:['кофе','kofe'],ja:['コーヒー','kōhī'],ko:['커피','keopi'],de:['Kaffee',''],it:['caffè',''],pt:['café',''],tr:['kahve',''],sw:['kahawa',''],am:['ቡና','buna']};
+$('hero').innerHTML=L.map(l=>`<div class="${l[2]}"><b lang="${l[7]}">${CF[l[0]][0]}</b><span>${l[1]}</span></div>`).join('');
+let W=[1,1,1,1,1,1],cur='ja',mode=0,th=0;
+const P={'均等':[1,1,1,1,1,1],'会話中心':[0,0,3,2,1,2],'書く仕事':[2,3,0,0,2,2],'初めて学ぶ':[2,1,2,3,3,0]};
+$('pre').innerHTML=Object.keys(P).map(k=>`<button data-p="${k}">${k}</button>`).join('');
+$('ws').innerHTML=AX.map((a,i)=>`<label class="w" for="w${i}"><span>${a}</span><input type="range" id="w${i}" min="0" max="3" step="1"><b id="v${i}"></b></label>`).join('');
+const calc=()=>{const s=W.reduce((a,b)=>a+b,0),T=k=>s?W.reduce((t,w,i)=>t+w*avg[k][i],0)/s:0,o=[...L].sort((a,b)=>T(b[0])-T(a[0]));
+$('hm').innerHTML='<div class="h l">言語</div>'+AX.map((a,i)=>`<div class="h"><span class="fu">${a}</span><span class="sh">${SH[i]}</span></div>`).join('')+'<div class="h">総合</div>'+o.map(l=>`<div class="l ${l[2]}"><span class="dot">${l[1]}</span></div>`+avg[l[0]].map(v=>{const q=Math.round(Math.max(0,(v-2)/3)*100);return `<div style="background:color-mix(in oklab,#1757ac ${q}%,light-dark(#dfeafa,#26303d));color:${q>74?'#fff':'var(--ink)'}">${v.toFixed(1)}</div>`}).join('')+`<div class="t">${s?T(l[0]).toFixed(1):'–'}</div>`).join('');
+W.forEach((w,i)=>{$('w'+i).value=w;$('v'+i).textContent=w});document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(P[b.dataset.p])==String(W)))};
+$('pre').onclick=e=>{const p=e.target.dataset.p;if(p){W=[...P[p]];calc()}};$('ws').oninput=e=>{W[+e.target.id.slice(1)]=+e.target.value;calc()};
+// 散布図
+const RD={en:[31.1,36.1],zh:[78.7,19.9],es:[85.3,66.9],ar:[99.4,84.3],fr:[79.6,28],ru:[97.2,41.3],ko:[97.5,81.9],de:[78,69.1],it:[71.6,94.5],pt:[82.4,75.8],tr:[95.9,95.4]};
+const l2=k=>by[k][4]/by[k][3]*100;
+const SM=[{x:k=>me(k,WI),y:k=>me(k,GI),a:[2.1,5.1],b:[2.2,4.4],xt:[2.5,3,3.5,4,4.5,5],yt:[2.5,3,3.5,4],u:'',xl:'文字の点 →',yl:'↑ 言葉の点',n:'右ほど文字が軽く、上ほど言葉が素直。項目の分け方はページの最後にあります。',f:[['文字の点は2.4から4.9まで開く','言葉の点の幅は2.4から4.1。言語の使いやすさの差は、文字のほうに大きく表れます。'],['日本語と中国語は、左上に離れて立つ','言葉は素直なのに、文字で大きく点を落とす型です。漢字を減らしてハングルに移った韓国語は、右側にいます。'],['フランス語は右下','文字は軽いものの、同音語、活用、固定した語順で言葉の点が最も低くなりました。']]},
+{x:k=>RD[k][0],y:k=>RD[k][1],ks:Object.keys(RD),a:[24,106],b:[10,104],xt:[25,50,75,100],yt:[25,50,75,100],u:'%',xl:'つづりから読める率 →',yl:'↑ 発音から書ける率',n:'AIにつづりと発音の対応を学ばせた実験の正答率（11言語）。アラビア語は母音記号つきのデータによる値です。',f:[['トルコ語は、読むも書くも95%以上','文字を音に合わせて作り直した効果が、はっきり出ています。'],['「読めるのに書けない」言語がある','ロシア語は読む97%、書く41%。フランス語は80%と28%、中国語は79%と20%です。'],['イタリア語だけは逆向き','書く95%に対して読む72%。強勢の位置などがつづりに表れないためです。']]},
+{x:k=>avg[k].reduce((a,c)=>a+c,0)/6,y:l2,a:[2.95,4.75],b:[-3,106],xt:[3,3.5,4,4.5],yt:[0,25,50,75,100],u:'%',xl:'設計点（6観点の平均） →',yl:'↑ 第二言語話者の割合',n:'標準アラビア語は、母語として育つ人がいないとされるため100%です。',f:[['全体では、設計と広まりに関係は見えない','英語とフランス語は設計点が低くても、話者の4人に3人が第二言語話者です。'],['右上にいるのは、地域の共通語','スワヒリ語は96%、インドネシア語は69%が第二言語話者。どちらも母語の違う人どうしの交易で育ちました。'],['首位のトルコ語は、外へはあまり広がっていない','第二言語話者は約7%。よい設計だけでは、言語は広まりません。']]}];
+const plot=(id,c)=>{const s=$(id),w=s.clientWidth||340,h=Math.min(500,Math.max(400,w*.68)),l=42,r=12,t=26,b=46,ks=c.ks||L.map(x=>x[0]),px=v=>l+(v-c.a[0])/(c.a[1]-c.a[0])*(w-l-r),py=v=>t+(1-(v-c.b[0])/(c.b[1]-c.b[0]))*(h-t-b),fs=w<520?12.5:14;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.height=h+'px';
+let g=c.yt.map(v=>`<line x1="${l}" x2="${w-r}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="${l-6}" y="${py(v)+4}" text-anchor="end" font-size="13" style="fill:var(--sub)">${v}${c.u}</text>`).join('')+c.xt.map(v=>`<text x="${px(v)}" y="${h-24}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${v}${mode==1?'%':''}</text>`).join('')+`<text x="${w-r}" y="${h-4}" text-anchor="end" font-size="13" font-weight="700">${c.xl}</text><text x="0" y="12" font-size="13" font-weight="700">${c.yl}</text>`;
+g+=c.g?`<line x1="${px(c.g)}" x2="${px(c.g)}" y1="${t}" y2="${h-b}" stroke="var(--sub)" stroke-dasharray="3 5"/>`:'';const P=ks.map(k=>({k,x:px(c.x(k)),y:py(c.y(k))})),B=P.map(p=>[p.x-7,p.y-7,p.x+7,p.y+7]),hit=q=>B.reduce((n,z)=>n+(q[0]<z[2]&&q[2]>z[0]&&q[1]<z[3]&&q[3]>z[1]?1:0),0)+(q[0]<l||q[2]>w?3:0)+(q[1]<16||q[3]>h-38?3:0);
+P.forEach(p=>{const n=by[p.k][1],tw=n.length*fs,C=[[p.x+10,p.y],[p.x-10-tw,p.y],[p.x-tw/2,p.y-15],[p.x-tw/2,p.y+15],[p.x+6,p.y-14],[p.x+6,p.y+14],[p.x-tw-4,p.y-14],[p.x-tw-4,p.y+14],[p.x-tw/2,p.y+27],[p.x-tw/2,p.y-27]].map(q=>[q[0],q[1]-fs/2,q[0]+tw,q[1]+fs/2]);let z=C[0],m=99;C.forEach(q=>{const v=hit(q);if(v<m){m=v;z=q}});B.push(z);p.t=z});
+s.innerHTML=g+P.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--${by[p.k][2]})" stroke="var(--bg)" stroke-width="2"><title>${by[p.k][1]}</title></circle>`).join('')+P.map(p=>`<text x="${p.t[0]}" y="${p.t[3]-fs*.12}" font-size="${fs}" font-weight="700" stroke="var(--bg)" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${by[p.k][1]}</text>`).join('');
+};
+const scat=()=>{const c=SM[mode];plot('scat',c);$('sn').textContent=c.n;$('find').innerHTML=c.f.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.m==mode))};
+$('sm').onclick=e=>{if(e.target.dataset.m){mode=+e.target.dataset.m;scat()}};
+// サンキー共通: cols=[[id,label,color?]..], links=[from,to,v,color,tip]
+const sank=(id,tip,cols,links,H,def,op={})=>{const s=$(id),w=s.clientWidth||340,sm=w<520,fs=sm?12.5:15,nw=10,n=cols.length,ml=sm?(n>2?88:100):150,mr=op.mr||(sm?(n>2?80:96):130);s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';
+const sum=(k,q)=>links.reduce((t,l)=>t+(l[q]==k?l[2]:0),0),N={};cols=cols.map((c,i)=>c.map(x=>[...x,Math.max(sum(x[0],0),sum(x[0],1))]).filter(x=>x.at(-1)));
+const mg=op.mg||(n>2?17:12),u=Math.min(...cols.map(c=>(H-mg*(c.length-1))/c.reduce((t,x)=>t+x.at(-1),0)));
+cols.forEach((c,i)=>{const T=c.reduce((t,x)=>t+x.at(-1),0)*u,gap=(H-T)/Math.max(1,c.length-1),x=n>2?[ml,(ml+w-mr)/2-nw/2,w-mr-nw][i]:[ml,w-mr-nw][i];let y=0;c.forEach(q=>{N[q[0]]={x,y,h:q.at(-1)*u,a:0,b:0,i,t:q[1]};y+=q.at(-1)*u+gap})});
+const order=[...links].sort((a,b)=>N[a[0]].y-N[b[0]].y||N[a[1]].y-N[b[1]].y);let p='';order.forEach(l=>{const A=N[l[0]],B=N[l[1]],t=l[2]*u;l.ya=A.y+A.a+t/2;A.a+=t});
+[...links].sort((a,b)=>N[a[1]].y-N[b[1]].y||N[a[0]].y-N[b[0]].y).forEach(l=>{const B=N[l[1]],t=l[2]*u;l.yb=B.y+B.b+t/2;B.b+=t});
+links.forEach((l,i)=>{const A=N[l[0]],B=N[l[1]],x0=A.x+nw,x1=B.x,m=(x0+x1)/2;const e=Math.max(2,l[2]*u-1.5)/2;p+=`<path d="M${x0},${l.ya-e}C${m},${l.ya-e} ${m},${l.yb-e} ${x1},${l.yb-e}V${l.yb+e}C${m},${l.yb+e} ${m},${l.ya+e} ${x0},${l.ya+e}Z" fill="${l[3]}" fill-opacity=".6" stroke="${l[3]}" stroke-width="1.5" stroke-opacity=".35" data-k="${i}" tabindex="0" role="button" aria-label="${l[4].replace(/<[^>]+>/g,' ')}" style="cursor:pointer"/>`});
+for(const k in N){const q=N[k],L1=q.i==0,mid=n>2&&q.i==1;p+=`<rect x="${q.x}" y="${q.y}" width="${nw}" height="${Math.max(2,q.h)}" fill="var(--ink)"/>`;const words=q.t.includes('/')?q.t.split('/'):q.t.length>7&&sm?[q.t.slice(0,Math.ceil(q.t.length/2)),q.t.slice(Math.ceil(q.t.length/2))]:[q.t];words.forEach((wd,j)=>p+=`<text x="${L1?q.x-7:q.x+nw+(mid?5:7)}" y="${q.y+q.h/2+fs*.36+(j-(words.length-1)/2)*fs*1.15}" text-anchor="${L1?'end':'start'}" font-size="${fs}" font-weight="700" ${mid?'stroke="var(--bg)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" pointer-events="none"':'stroke="transparent" stroke-width="12"'}>${wd}</text>`)}
+s.innerHTML=p;$(tip).textContent=def;s._l=links;s._t=tip;if(!s._b){s._b=1;for(const v of['pointerover','click','focusin'])s.addEventListener(v,e=>{const k=e.target.dataset?.k;if(k==null)return;s.querySelectorAll('path').forEach(q=>q.setAttribute('fill-opacity',q==e.target?1:.28));$(s._t).innerHTML=s._l[k][4]})}};
+const one=()=>{const l=by[cur],rk=L.filter(m=>avg[m[0]].reduce((a,b)=>a+b)>avg[cur].reduce((a,b)=>a+b)+1e-9).length+1;
+$('rows').innerHTML=`<p lang="${l[7]}"${cur=='ar'?' dir="rtl" style="text-align:left;font-size:24px;font-weight:700;line-height:1.5"':' style="font-size:24px;font-weight:700;line-height:1.5"'}>${l[8]}</p><p class="note" style="margin:0 0 12px">${l[9]}</p><p><b>${l[1]}</b>は均等な重みで${rk}位。話者${man(l[3])}人のうち、第二言語話者は${Math.round(l[4]/l[3]*100)}%。文字の点${me(cur,WI).toFixed(1)}、言葉の点${me(cur,GI).toFixed(1)}。</p>`+AX.map((a,i)=>`<div class="rw"><div><span>${a}</span><span>${avg[cur][i].toFixed(1)}</span></div><p>${l[11][i]}</p><small>${IT[i].map((t,j)=>t+' '+l[10][i*3+j]).join('　')}</small></div>`).join('');
+$('skh').textContent=l[1]+'の設計が、使い勝手に流れるまで';
+sank('sk1','t1',[l[12].map((d,i)=>['d'+i,d[0]]),AX.map((a,i)=>['a'+i,a])],l[12].flatMap((d,i)=>d[1].map(q=>['d'+i,'a'+q[0],q[1],q[2]>0?`var(--${l[2]})`:'var(--minus)',`<b>${d[0]} → ${AX[q[0]]}（${q[2]>0?'強み':'弱み'}）</b><br>${d[2]}`])),440,'帯に触れるか、タップすると理由が出ます。');
+document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==cur))};
+$('tabs').innerHTML=L.map(l=>`<button data-t="${l[0]}">${l[1]}</button>`).join('');$('tabs').onclick=e=>{if(e.target.dataset.t){cur=e.target.dataset.t;one();vk=cur;snd();dt=null;dist();env()}};
+const M=[['文字','言葉を何の単位で書くか',[['一つひとつの音','子音も母音も字で書く','en de es fr it pt ru tr id sw'],['子音が中心','短い母音は普段書かない','ar'],['子音に母音を付ける','基本の字に記号を足して音節にする','hi am'],['部品を音節に組む','字母を四角くまとめる','ko'],['意味の単位','一字が意味と音節を持つ','zh'],['混ぜて使う','意味は漢字、文法はかな','ja']]],
+['音','何で語を区別するか',[['声の高低','音節ごとの声調','zh'],['そろった拍','同じ長さの拍が続く','ja'],['強弱と弱化','弱い母音がぼやける','en ru pt'],['安定した母音','どの位置でもほぼ同じ音','es it de tr id sw hi ar am'],['前後で変わる音','つながると発音が変わる','fr ko']]],
+['文法','誰が何をしたかの示し方',[['語順','位置が役割を決める','en zh es fr it pt id sw'],['後ろに付ける印','助詞、後置詞、格の接尾辞','hi ja ko tr am'],['語の形','語尾や型が変わる','ar ru de']]],
+['語形','語の形はどれだけ変わるか',[['ほとんど変えない','時や数は別の語で示す','zh id'],['少し変える','三単現、過去、複数など','en'],['動詞を細かく変える','人称、時制、性に合わせる','es fr it pt hi'],['部品をつなげる','接辞を順に重ねる','ja ko tr sw'],['全体が変わる','冠詞、格、語の内側まで変化','ru de ar am']]],
+['語彙','高度な語をどこから得たか',[['漢字語の層','共通の漢字語を持つ','zh ja ko'],['ラテン語の層','学術語の多くが共通','es fr it pt en'],['自前の材料から派生','語根、接辞、複合で広げる','ar am ru de tr'],['交易と宗教の層','複数の文明から借りる','hi id sw']]]];
+const F=[['ゲルマン','en de'],['ロマンス','es fr pt it'],['テュルク','tr'],['オーストロネシア','id'],['バントゥー','sw'],['スラブ','ru'],['セム','ar am'],['インド','hi'],['シナ・チベット','zh'],['日琉','ja'],['朝鮮','ko']];
+const TH=[['文字体系',[['ラテン文字','en de es fr pt it id sw tr'],['キリル文字','ru'],['アラビア文字','ar'],['エチオピア文字','am'],['インド系文字','hi'],['漢字','zh'],['漢字とかな','ja'],['ハングル','ko']]],['動詞の位置',[['2番目と文末','de'],['主語の次','zh en es fr pt it id sw ru'],['文の先頭','ar'],['文の最後','am hi ja ko tr']]],['名詞の性',[['区別なし','zh en id ja ko tr'],['男女の2種','es fr pt it ar am hi'],['3種','de ru'],['多数のクラス','sw']]]];
+const TN=['','','','文字は、子音も母音も1字ずつ書く型に集まります。漢字、ハングル、アラビア文字などは、音をまとめる単位が違います。','音は、語派をまたいで「安定した母音」に多く集まります。声調の中国語と、拍の日本語はそれぞれ独立した型です。','役割の示し方は3つだけです。日本語、韓国語、トルコ語、ヒンディー語、アムハラ語が「後ろに付ける印」で合流します。','語の形は、中国語とインドネシア語がほとんど変えず、ロシア語、ドイツ語、アラビア語、アムハラ語が最も大きく変えます。','語彙は血筋より交流で決まります。英語はゲルマンからラテン語の層へ、日本語と韓国語は漢字語の層へ流れます。'],TX=M.map(m=>Object.fromEntries(m[2].map(c=>[c[0],c[1]])));
+TH.push(...M.map((m,i)=>[['書く単位','音の区別','役割の示し方','語形の変化','語彙の由来'][i],m[2].map(c=>[c[0],c[2]])]));
+$('s3').innerHTML=TH.map((t,i)=>`<button data-h="${i}">${t[0]}</button>`).join('');$('s3').onclick=e=>{if(e.target.dataset.h){th=+e.target.dataset.h;fam()}};
+const fam=()=>{const od=F.flatMap(f=>f[1].split(' ')),bc=g=>{const k=g[1].split(' '),w=k.reduce((n,x)=>n+by[x][3],0);return k.reduce((n,x)=>n+od.indexOf(x)*by[x][3],0)/w},G=th<3?TH[th][1]:[...TH[th][1]].sort((a,b)=>bc(a)-bc(b)),fo=k=>F.find(f=>f[1].split(' ').includes(k))[0],go=k=>G.find(g=>g[1].split(' ').includes(k))[0],O=F.flatMap(f=>f[1].split(' '));
+sank('sk2','t2',[F.map(f=>['F'+f[0],f[0]]),O.map(k=>[k,by[k][1]]),G.map(g=>['G'+g[0],g[0]])],O.flatMap(k=>{const l=by[k],c=`var(--${l[2]})`,t=`<b>${l[1]}：${man(l[3])}人</b><br>${fo(k)}${/シナ|ストロ|日琉|朝鮮|テュル/.test(fo(k))?'語族':'語派'}。${TH[th][0]}は「${go(k)}」。`;return[['F'+fo(k),k,l[3],c,t],[k,'G'+go(k),l[3],c,t]]}),760,['ラテン文字には5つの系統が流れ込み、セム語派の2言語は別々の文字へ分かれます。文字は血筋より、宗教、交易、政策で決まってきました。','動詞を最後に置く型には、日琉、朝鮮、テュルクに加え、インド語派とセム語派のアムハラ語も合流します。基本の並びでの分類です。','性の区別は語派ごとにまとまりやすい性質です。英語は例外で、兄弟のドイツ語が持つ3つの性を失いました。'][th]||TN[th]);$('t2d').innerHTML=th>2?G.map(g=>`<div style="grid-template-columns:10em minmax(0,1fr)"><b>${g[0]}</b><span>${TX[th-3][g[0]]}</span></div>`).join(''):'';
+document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h==th))};
+// 音
+const PH={ja:['m p b n t d s z ɾ k ɡ h j w ts ɴ','i e a o u iː eː aː oː uː','',1,1],en:['p b t d k ɡ tʃ dʒ f v θ ð s z ʃ ʒ h m n ŋ l ɹ j w','ɪ e æ ʌ ɒ ʊ ə iː uː ɑː ɔː ɜː ɛː','eɪ aɪ ɔɪ aʊ əʊ ɪə ʊə',3,4],zh:['p pʰ t tʰ k kʰ ts tsʰ tʂ tʂʰ f s ʂ x m n ŋ l ɻ j ɥ w','i u y ə a','',1,1],hi:['p pʰ b bʱ t tʰ d dʱ ʈ ʈʰ ɖ ɖʱ tʃ tʃʰ dʒ dʒʱ k kʰ ɡ ɡʱ s ɦ m n ɾ l ʋ j','ə ɪ ʊ aː iː uː eː ɛː oː ɔː ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː','',1,2],es:['m n ɲ p b t d tʃ ʝ k ɡ f θ s x l ʎ ɾ r','i e a o u','',2,2],ar:['m n t tˤ k q ʔ b d dˤ dʒ f θ s sˤ ʃ x ħ h ð z ðˤ ɣ ʕ r l j w','i a u iː aː uː','',1,2],fr:['m n ɲ p b t d k ɡ f v s z ʃ ʒ ʁ l j ɥ w','i y u e ø ə o ɛ œ ɔ a ɛ̃ ɔ̃ ɑ̃','',3,4],id:['m n ɲ ŋ p t tʃ k b d dʒ ɡ s h w l j r','i u e o ə a','',1,1],ru:['m mʲ n nʲ p pʲ b bʲ t tʲ d dʲ k ɡ f fʲ v vʲ s sʲ z zʲ x l lʲ r rʲ ts ʂ ʐ tɕ ɕː ʑː j','i u e o a','',4,4],ko:['p pʰ p͈ t tʰ t͈ k kʰ k͈ tɕ tɕʰ t͈ɕ s s͈ h m n ŋ l j w','i e a o u ʌ ɯ','',1,1],de:['p b t d k ɡ pf ts tʃ f v s z ʃ ʒ ç x h m n ŋ l ʁ j','iː yː uː eː øː oː aː ɪ ʏ ʊ ɛ œ ɔ a ə','aɪ aʊ ɔɪ',3,4],it:['m n ɲ p b t d k ɡ ts dz tʃ dʒ f v s z ʃ l ʎ r j w','i e ɛ a ɔ o u','',3,1],pt:['m n ɲ p t k b d ɡ f s ʃ ʁ v z ʒ ɾ j w l ʎ','a ɐ e ɛ i o ɔ u ĩ ẽ ɐ̃ õ ũ','',2,2],tr:['m n p t tʃ k b d dʒ ɡ f s ʃ h v z ʒ l j ɾ','i y ɯ u e œ a o','',1,2],sw:['m n ɲ ŋ p t tʃ k b d dʒ ɡ f v s z ʃ h l r j w','i ɛ a ɔ u','',3,0],am:['m n ɲ p b pʼ t d tʼ k ɡ kʼ kʷ ɡʷ kʷʼ ʔ tʃ dʒ tʃʼ sʼ f s ʃ h z ʒ l j w ɾ','i ɨ u e ə o a','',1,2]};
+const VX={ja:'子音は数え方で12から21まで幅があり、ここでは16とする分析を使っています。',en:'イギリスの標準発音です。ほかに二重母音が7つ。アメリカの標準発音では母音は合計14から16です。',zh:'母音を5つとする分析です。2つから6つまで諸説あります。母音の少なさを4つの声調が補います。拼音の j q x は、別の子音の変化形として数に含めていません。',hi:'長母音に対応する鼻母音7つを含めました。扱いには諸説あります。外来語の f や z は数えていません。',es:'スペイン本国の標準の数え方。中南米では θ が s に、多くの地域で ʎ が ʝ に合流し、子音は17から18です。',ar:'母音は短い3つと長い3つ。各地の話し言葉には e や o もあります。',fr:'パリの標準的な発音です。伝統的には口母音が13、鼻母音が4まであります。',id:'ほかに ai、au などの二重母音が4つあります。外来語では f、v、z なども使います。',ru:'i の硬い変種 ы を独立した母音と数えると6つ。強勢のない位置では区別が2つか3つに減ります。',ko:'若い世代の標準語の発音です。㉠伝統的な規範では、e と ɛ、長短の区別もあります。',de:'ほかに二重母音が3つ。子音は数え方で22から26です。',it:'e と ɛ、o と ɔ の区別は、つづりに表れません。',pt:'母音は、ブラジルの口母音8つと鼻母音5つ。ヨーロッパのポルトガル語では、弱い母音がさらに縮みます。',tr:'ğ は直前の母音を伸ばす働きが中心のため、数えていません。',sw:'mb、nd などを子音の連続と見た数。1つの子音と数えると28になります。',am:'ʼ の付く6つは、のどを閉じて強く出す放出音です。'};
+VX.ko=VX.ko.replace('㉠','');
+const VP={i:[0,0],y:[.13,0],ɨ:[.5,0],ɯ:[.82,0],u:[1,0],ɪ:[.2,.17],ʏ:[.36,.17],ʊ:[.84,.17],e:[0,.34],ø:[.16,.34],ə:[.5,.5],o:[1,.34],ɛ:[0,.66],œ:[.18,.66],ɜ:[.5,.66],ʌ:[.8,.66],ɔ:[1,.66],æ:[0,.84],ɐ:[.5,.82],a:[.32,1],ɑ:[.84,1],ɒ:[1,1]};
+const vb=v=>v.normalize('NFD').replace(/[ː\u0303]/g,''),nas=v=>v.normalize('NFD').includes('\u0303');
+const cb=c=>c.replace(/[ʰʱʲʷʼːˤ\u0348]/g,'');
+const PL=[['唇','p b m f v ʋ pf w'],['歯・歯ぐき','t d n s z ts dz θ ð l r ɾ ɹ'],['硬口蓋の近く','tʃ dʒ ʃ ʒ tɕ ɕ ʑ ɲ ç ʝ ʎ j ɥ'],['反り舌','ʈ ɖ tʂ ʂ ʐ ɻ'],['軟口蓋','k ɡ x ɣ ŋ'],['のどの奥','q ʁ ħ ʕ h ɦ ʔ ɴ']],MN=[['破裂音','p b t d k ɡ q ʔ ʈ ɖ'],['破擦音','ts dz tʃ dʒ tɕ tʂ pf'],['摩擦音','f v s z θ ð ʃ ʒ ɕ ʑ ʂ ʐ ç ʝ x ɣ ʁ ħ ʕ h ɦ'],['鼻音','m n ɲ ŋ ɴ'],['流音（l・r）','l r ɾ ɹ ɻ ʎ'],['半母音','j w ɥ ʋ']];
+const cl=(T,c)=>T.find(t=>t[1].split(' ').includes(cb(c)))?.[0];
+const JC='p b t d k ɡ ts dz s z h ɦ m n ɲ ŋ ɴ ɾ j w tʃ tɕ dʒ ʃ ɕ ʒ ʑ ç mʲ nʲ pʲ bʲ'.split(' '),JV={i:'i',e:'e',ɛ:'e',a:'a',ɑ:'a',o:'o',ɔ:'o',ɒ:'o',u:'u',ɯ:'u'};
+const cons=k=>PH[k][0].split(' '),vow=k=>PH[k][1].split(' '),dip=k=>PH[k][2]?PH[k][2].split(' '):[];
+const newC=k=>cons(k).filter(c=>!JC.includes(c.replace('ː','')));
+const newV=k=>{if(k=='ja')return[];const seen={},q=[...new Set(vow(k).filter(v=>!nas(v)).map(vb))],o=[];for(const p of['i','e','a','o','u'])if(q.includes(p))seen[p]=p;q.forEach(v=>{const a=JV[v];if(a&&!seen[a])seen[a]=v;else if(seen[a]!==v||!a)o.push(v)});return[...o,...vow(k).filter(nas)]};
+const CV={x:k=>cons(k).length,y:k=>vow(k).length+dip(k).length,a:[14,36],b:[2.5,21.5],xt:[15,20,25,30,35],yt:[5,10,15,20],u:'',xl:'子音の数 →',yl:'↑ 母音の数',g:22.7};
+let vk='ja',ring=false;
+const vwl=()=>{const s=$('vow'),w=s.clientWidth||340,h=Math.min(380,w*.86),l=50,r=66,t=46,b=30,X=(x,y)=>l+(w-l-r)*(.42*y+x*(1-.42*y)),Y=y=>t+(h-t-b)*y;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.height=h+'px';
+const ln=(a,z)=>`<line x1="${X(...a)}" y1="${Y(a[1])}" x2="${X(...z)}" y2="${Y(z[1])}" stroke="var(--line)" stroke-width="1.5"/>`;
+let g=[0,.34,.66,1].map(y=>ln([0,y],[1,y])).join('')+ln([0,0],[0,1])+ln([.5,0],[.5,1])+ln([1,0],[1,1])+`<text x="${l}" y="13" font-size="13" style="fill:var(--sub)">舌が前</text><text x="${w-r}" y="13" text-anchor="end" font-size="13" style="fill:var(--sub)">舌が後ろ</text><text x="0" y="${h-8}" font-size="13" style="fill:var(--sub)">口が広い</text>`;
+if(ring)g+=[[0,.03],[0,.5],[.4,1],[1,.5],[.88,.04]].map(p=>`<circle cx="${X(...p)}" cy="${Y(p[1])}" r="17" fill="none" stroke="var(--minus)" stroke-width="3" opacity=".6"/>`).join('');
+const G={};vow(vk).forEach(v=>(G[vb(v)]??=[]).push(v));
+for(const q in G){let p=VP[q];if(vk=='ja')p={i:[0,.03],e:[0,.5],a:[.4,1],o:[1,.5],u:[.88,.04]}[q];const x=X(...p),y=Y(p[1]),L0=p[0]==0||q=='ɑ'||q=='ʌ';const up=p[0]>0&&p[0]<.9&&!L0;g+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--${by[vk][2]})" stroke="var(--bg)" stroke-width="2"/><text class="ipa" x="${up?x:L0?x-11:x+11}" y="${up?y-12:y+6}" text-anchor="${up?'middle':L0?'end':'start'}" font-size="17" font-weight="700" stroke="var(--soft)" stroke-width="4" paint-order="stroke">${G[q].join(' ')}</text>`}
+s.innerHTML=g};
+const SMP=[['子音','口とのどの使い方',[['l と r','light と right。日本語と韓国語では1つの音の変化形','en zh hi es ar fr id ru de it pt tr sw am'],['f の音','日本語の「ふ」と違い、下唇に歯を当てる','en zh es ar fr ru de it pt tr sw am'],['v と b','日本語ではどちらもバ行','en fr ru de it pt tr sw'],['息の有無','中国語の p と b の違いは、濁りではなく息','zh hi ko'],['舌を反らす音','舌先を上に巻いて出す','zh hi ru'],['のどの奥の音','舌の付け根や、のどを狭めて出す','ar fr de pt'],['th の音','英語の think。スペイン語は本国の発音','en es ar'],['硬い音と軟らかい音','「マ」と「ミャ」のような差が子音全体に広がる','ru'],['放出音','のどを閉じ、はじくように出す','am']]],
+['母音','舌と唇の使い方',[['e と o が2種類ずつ','口の開きの差で語が変わる','fr de it pt hi'],['唇を丸めた「イ」「エ」','ü や ö の音','fr de tr zh'],['鼻に抜ける母音','フランス語の bon','fr pt hi'],['あいまいな母音','口を力まず中央で出す ə','en de fr hi id am zh']]],
+['長さと高さ','音そのもの以外の区別',[['母音の長短','おばさんとおばあさん','ja ar de hi en'],['子音の長短','来てと切って。イタリア語の fato と fatto','ja it ar hi tr am'],['声調','同じ ma が高低で別の語になる','zh'],['高低アクセント','箸と橋','ja']]]];
+const FT=['lr','f','v','asp','retro','throat','th','soft','ej','eo','fr','nas','schwa','vl','cl','tone','pitch'];
+const EX={ja:{vl:'おばさん と おばあさん',cl:'来て と 切って',pitch:'箸 と 橋'},
+en:{lr:'light と right',f:'food',v:'vest と best',th:'think と sink',schwa:'about の a',vl:'sheep と ship（音色も変わる）'},
+zh:{lr:'路 lù と 入 rù',f:'饭 fàn',asp:'爸 bà と 怕 pà',retro:'是 shì と 四 sì',fr:'女 nǚ と 努 nǔ',schwa:'很 hěn の e',tone:'妈 mā、麻 má、马 mǎ、骂 mà'},
+hi:{lr:'लाल lāl（赤い）、रात rāt（夜）',asp:'काना kānā（片目の）と खाना khānā（食べ物）',retro:'दाल dāl（豆）と डाल ḍāl（枝）',eo:'मेल mel（調和）と मैल mail（汚れ）',nas:'है hai（である）と हैं hain（その複数形）',schwa:'कल kal の a',vl:'कम kam（少ない）と काम kām（仕事）',cl:'पता patā（住所）と पत्ता pattā（葉）'},
+es:{lr:'pelo（髪）と pero（しかし）',f:'fuego（火）と juego（遊び）',th:'caza（狩り）と casa（家）。本国の発音',x:['巻き舌の長短','pero（しかし）と perro（犬）']},
+ar:{lr:'جمل jamal（らくだ）、قمر qamar（月）',f:'فيل fīl（象）',throat:'قلب qalb（心臓）と كلب kalb（犬）',th:'ثلاثة thalātha（3）',vl:'كتب kataba（書いた）と كاتب kātaba（文通した）',cl:'درس darasa（学んだ）と درّس darrasa（教えた）',x:['のどを狭める強勢音','تين tīn（いちじく）と طين ṭīn（泥）']},
+fr:{lr:'lire（読む）と rire（笑う）',f:'fou（ばかげた）',v:'vin（ワイン）と bain（風呂）',throat:'rue（通り）の r',eo:'saute（跳ぶ）と sotte（愚かな）',fr:'tu（君）と tout（すべて）',nas:'beau（美しい）と bon（良い）',schwa:'le の e'},
+id:{lr:'lupa（忘れる）と rupa（姿）',schwa:'emas（金）の e'},
+ru:{lr:'лак（ニス）と рак（ザリガニ）',f:'фото（写真）',v:'ваза（花瓶）と база（基地）',retro:'шар（球）の ш',soft:'брат（兄弟）と брать（取る）'},
+ko:{asp:'달 dal（月）、탈 tal（仮面）、딸 ttal（娘）',x:['日本語の「う」「お」が2つに分かれる','글 geul（文）と 굴 gul（牡蠣）、서 seo（立って）と 소 so（牛）']},
+de:{lr:'Land（国）と Rand（縁）',f:'Fisch（魚）',v:'Wein（ワイン）と Bein（脚）',throat:'rot（赤い）の r',eo:'Ofen（かまど）と offen（開いた）',fr:'schon（すでに）と schön（美しい）',schwa:'bitte の語末の e',vl:'Staat（国家）と Stadt（都市）'},
+it:{lr:'lana（羊毛）と rana（カエル）',f:'fare（する）',v:'vacca（雌牛）と bacca（実）',eo:'pesca：狭い e なら釣り、広い e なら桃',cl:'fato（運命）と fatto（事実）'},
+pt:{lr:'calo（たこ）と caro（高価な）',f:'faca（ナイフ）',v:'vela（ろうそく）と bela（美しい）',throat:'carro（車）の rr',eo:'avô（祖父）と avó（祖母）',nas:'lá（あそこ）と lã（羊毛）'},
+tr:{lr:'kal（残れ）と kar（雪）',f:'fil（象）',v:'var（ある）と bar（酒場）',fr:'on（10）と ön（前）',cl:'eli（手を）と elli（50）',x:['母音調和','evler（家々）と kitaplar（本、複数）。接尾辞の母音が前の母音に合う']},
+sw:{lr:'mahali（場所）と mahari（婚資）',f:'fika（着く）',v:'vita（戦争）',x:['鼻音で始まる子音の連続','mbwa（犬）、ndizi（バナナ）']},
+am:{lr:'ላም lam（牛）、ራስ ras（頭）',f:'ፊት fit（顔）',ej:'ጥሩ ṭiru（良い）の ṭ',schwa:'ነው näw（である）の ä',cl:'alä（言った）と allä（ある）。文字では同じ አለ'}};
+const SX={ja:'さん',en:'strengths',zh:'山 shān',hi:'दोस्त dost（友人）',es:'transporte（輸送）の trans',ar:'بنت bint（娘）',fr:'strict（厳しい）',id:'makan（食べる）の kan',ru:'взгляд（視線）は子音4つで始まる',ko:'밥 bap（ご飯）',de:'Herbst（秋）は子音4つで終わる',it:'strada（道）の stra',pt:'transporte（輸送）の trans',tr:'Türk（トルコ人）',sw:'mbwa（犬）',am:'ብርድ bird（寒さ）'};
+const snd=()=>{const all=vk=='all';$('s1').hidden=all;$('s2').hidden=!all;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vk));if(all){plot('cv',CV);smap();return}
+const l=by[vk],C=cons(vk),nc=newC(vk),nv=newV(vk),ja=vk=='ja';
+$('vh').textContent=l[1]+'の発音';$('vx').textContent=VX[vk];
+$('vn').innerHTML=[['母音',vow(vk).length+dip(vk).length],['子音',C.length],...(ja?[]:[['日本語にない音',nc.length+nv.length]])].map(x=>`<span><strong>${x[1]}</strong>${x[0]}</span>`).join('');
+$('ring').hidden=ja;$('ring').setAttribute('aria-pressed',ring);vwl();
+const M={};C.forEach(c=>{const k=cl(PL,c)+'|'+cl(MN,c);(M[k]??=[]).push(c)});
+sank('sk3','t3',[PL.map(p=>['P'+p[0],p[0]]),MN.map(m=>['M'+m[0],m[0]])],Object.entries(M).map(([k,v])=>{const[a,z]=k.split('|');return['P'+a,'M'+z,v.length,`var(--${l[2]})`,`<b>${a}の${z}：${v.length}個</b><br>${v.join('　')}`]}),360,'帯に触れるか、タップすると音の一覧が出ます。太さは子音の数です。');
+const F=SMP.flatMap(m=>m[2]),E=EX[vk],on=F.map((f,i)=>[f[0],E[FT[i]],f[2].split(' ').includes(vk)]);
+$('uh').textContent=l[1]+'が語の区別に使う音';
+$('use').innerHTML=[...on.filter(f=>f[2]),...(E.x?[[E.x[0],E.x[1]]]:[])].map(f=>`<div><strong>${f[0]}</strong><p style="font-size:16px">${f[1]}</p></div>`).join('');
+$('nouse').textContent=l[1]+'では使わない区別：'+on.filter(f=>!f[2]).map(f=>f[0]).join('、')+'。';
+$('nh').textContent=ja?'日本語の子音の一覧':'日本語話者が新しく覚える音';$('nw').className='new ipa '+l[2];$('nw').innerHTML=(ja?C:[...nv,...nc]).map(c=>`<span>${c}</span>`).join('');
+$('nt').textContent=ja?'ɴ は「ん」、ɾ はラ行、j はヤ行の音です。':'日本語にない音と、日本語では1つにまとまる音です。記号は国際音声記号で、'+(q=>q.length?q.join('、')+'を表します。':'つづりとは異なる場合があります。')([['ʰ','ʰ は息'],['ʱ','ʱ は息まじりの有声'],['ʲ','ʲ は「ミャ」のように舌を持ち上げる音'],['ˤ','ˤ はのどを狭める音'],['ʼ','ʼ は放出音'],['ʷ','ʷ は唇の丸め'],['\u0348','下の二重線は緊張した音'],['\u0303','上の波線は鼻に抜ける母音']].filter(x=>[...nv,...nc].join('').normalize('NFD').includes(x[0])).map(x=>x[1]));
+const[,,,p,q]=PH[vk];$('sy1').innerHTML=`<div class="syl ${l[2]}" style="grid-template-columns:1fr"><div>${'<i></i>'.repeat(p)}<i class="v"></i>${'<i></i>'.repeat(q)}</div></div><p class="note">母音（黒）の前に子音${p}個、後ろに${q?q+'個まで':'は置かず、母音で終わります'}。例：${SX[vk]}</p>`;
+const G=document.querySelector(`#s2 [data-g="${vk}"]`);$('g1').innerHTML=G?`<div style="margin-top:34px" class="${G.className}">${G.innerHTML}</div>`:''};
+$('vt').innerHTML=L.map(l=>`<button data-v="${l[0]}">${l[1]}</button>`).join('')+'<button data-v="all">16言語を比べる</button>';
+$('vt').onclick=e=>{const v=e.target.dataset.v;if(v){vk=v;snd();if(v!='all'){cur=v;one();dt=null;dist();env()}}};$('ring').onclick=()=>{ring=!ring;$('ring').setAttribute('aria-pressed',ring);vwl()};
+let sg=0;const smap=()=>{const m=SMP[sg],O=F.flatMap(f=>f[1].split(' ')),no=O.filter(k=>!m[2].some(c=>c[2].split(' ').includes(k))).map(k=>by[k][1]);
+sank('sk5','t5',[O.map(k=>[k,by[k][1]]),m[2].map((c,i)=>['Q'+i,c[0].replace('丸めた「','丸めた/「').replace('o が','o が/').replace('硬い音と','硬い音と/')])],m[2].flatMap((c,i)=>c[2].split(' ').map(k=>[k,'Q'+i,1,`var(--${by[k][2]})`,`<b>${by[k][1]} → ${c[0]}</b><br>${EX[k]?.[FT[SMP.slice(0,sg).reduce((n,x)=>n+x[2].length,0)+i]]||c[1]}`])),sg?480:620,(no.length?`この中のどれも使わない言語：${no.join('、')}。`:'')+'帯に触れるか、タップすると例の語が出ます。');
+document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q==sg))};
+$('smt').innerHTML=SMP.map((m,i)=>`<button data-q="${i}">${m[0]}</button>`).join('');$('smt').onclick=e=>{if(e.target.dataset.q){sg=+e.target.dataset.q;smap()}};
+{const N=L.filter(l=>l[0]!='ja').map(l=>[l,newC(l[0]).length,newV(l[0]).length]).sort((a,b)=>a[1]+a[2]-b[1]-b[2]),mx=Math.max(...N.map(n=>n[1]+n[2]));$('nb').innerHTML=N.map(([l,c,v])=>`<div class="bar ${l[2]}"><span>${l[1]}</span><div class="stk"><i style="width:${c/mx*98}%"></i>${v?`<i style="width:${v/mx*98}%"></i>`:''}</div><b>${c}＋${v}</b></div>`).join('');}
+$('sy').innerHTML=[...L].sort((a,b)=>PH[a[0]][3]+PH[a[0]][4]-PH[b[0]][3]-PH[b[0]][4]).map(l=>`<div class="syl ${l[2]}"><span>${l[1]}</span><div role="img" aria-label="前に${PH[l[0]][3]}個、後ろに${PH[l[0]][4]}個"><div class="l">${'<i></i>'.repeat(PH[l[0]][3])}</div><i class="v"></i>${'<i></i>'.repeat(PH[l[0]][4])}</div></div>`).join('');
+
+const WB={en:49.4,es:6.1,ja:4.8,fr:4.6,ru:3.4,id:1.3,zh:1.2,ko:.8,ar:.7,de:5.9,pt:4.2,it:2.7,tr:1.6},HR={es:600,it:600,pt:600,fr:750,id:900,de:900,sw:900,hi:1100,ru:1100,tr:1100,am:1100,ar:2200,ko:2200,ja:2200,zh:2200};
+const bars=(o,f,mx)=>Object.entries(o).map(([k,v])=>`<div class="bar ${by[k][2]}"><span>${by[k][1]}</span><div><i style="width:${v/mx*100}%"></i></div><b>${f(v)}</b></div>`).join('');
+const PC=Object.fromEntries(Object.entries(WB).map(([k,v])=>[k,v/by[k][3]*100]).sort((a,b)=>b[1]-a[1]));
+// 母語との距離
+const DC=['系統','文字','文法','音','語彙'],DW={'総合':[1,1,1,1,1],'話す・聞く':[1,0,2,2,2],'読む・書く':[1,2,2,0,2]};let dm='総合';
+const grp=(T,k)=>T.findIndex(g=>g[1].split(' ').includes(k)),br=k=>F.findIndex(f=>f[1].split(' ').includes(k)),pk=(a,b)=>[a,b].sort().join('-');
+const ncl=c=>({tɕ:'tʃ',tɕʰ:'tʃʰ',ɕ:'ʃ',ʑ:'ʒ',ɦ:'h',ʋ:'v',ɾ:'r'})[c.replace('ː','')]||c.replace('ː','');
+const VCL={e:'E',ɛ:'E',o:'O',ɔ:'O',a:'A',ɑ:'A',ɒ:'A',ɐ:'A'};
+const vg=k=>{const g={};[...new Set(vow(k).map(v=>(nas(v)?'~':'')+vb(v)))].forEach(v=>{const n=v[0]=='~'?'~':'',c=n+(VCL[v.replace('~','')]||v.replace('~',''));g[c]=(g[c]||0)+1});return g};
+const LEN='ja ar de hi en'.split(' ');
+const sndD=(b,t)=>{const B=new Set((b=='ja'?JC:cons(b)).map(ncl)),C=cons(t).map(ncl),c=C.filter(x=>!B.has(x)).length,gb=vg(b),gt=vg(t);let n=0,m=0;for(const x in gt){n+=gt[x];m+=Math.max(0,gt[x]-(gb[x]||0))}
+const l=LEN.includes(t)?1:0,lm=l&&!LEN.includes(b)?1:0,o=t=='zh'?4:0;return{d:(c+m+lm+o)/(C.length+n+l+o),n:c+m+lm+o}};
+const LX={'es-pt':.1,'es-it':.2,'it-pt':.2,'es-fr':.3,'fr-it':.25,'fr-pt':.3,'en-fr':.4,'en-es':.5,'en-it':.5,'en-pt':.5,'de-en':.45,'de-fr':.7,'de-it':.75,'de-es':.75,'de-pt':.75,'en-ru':.8,'de-ru':.8,'fr-ru':.8,'it-ru':.85,'es-ru':.85,'pt-ru':.85,'ja-zh':.5,'ja-ko':.5,'ko-zh':.55,'en-ja':.8,'en-ko':.8,'ar-sw':.65,'ar-tr':.75,'ar-hi':.8,'ar-id':.8,'am-ar':.75,'fr-tr':.8,'hi-id':.85,'hi-tr':.85,'en-hi':.8,'en-id':.8,'en-sw':.85,'id-pt':.9,'hi-sw':.9,'ar-es':.9,'ar-pt':.9};
+const gram=(a,b)=>{const V=TH[1][1],G=TH[2][1],R=M[2][2],S=M[3][2].map(x=>[x[0],x[2]]),f=(T)=>[grp(T,a),grp(T,b)],[v,w]=f(V),[g,h]=f(G),[s,t]=f(S),r=by[a][2]==by[b][2]?0:1;
+const near=(x,y,P)=>P.some(p=>p.includes(x)&&p.includes(y));return[['動詞の位置',v==w?0:near(v,w,[[1,0],[1,2]])?.5:1],['役割の示し方',r],['名詞の性',g==h?0:g&&h?.5:1],['語形変化',s==t?0:near(s,t,[[0,1],[2,4]])?.5:1]]};
+const dst=(b,t)=>{const fb=by[b][5],s=(b=='ja'&&t=='zh')?.4:(b=='zh'&&t=='ja')?.5:by[b][6]==by[t][6]?0:[by[b][6],by[t][6]].sort().join()==['キリル文字','ラテン文字'].sort().join()?.6:1;
+return[br(b)==br(t)?0:fb==by[t][5]?.6:1,s,gram(b,t).reduce((x,y)=>x+y[1],0)/4,sndD(b,t).d,LX[pk(b,t)]??1]};
+const tot=(d,w=DW[dm])=>d.reduce((s,x,i)=>s+x*w[i],0)/w.reduce((a,b)=>a+b,0)*100;
+
+let dt=null;
+const dist=()=>{const b=cur,R=L.filter(l=>l[0]!=b).map(l=>({l,d:dst(b,l[0])})).map(x=>({...x,v:tot(x.d)})).sort((x,y)=>x.v-y.v);if(!R.some(x=>x.l[0]==dt))dt=R[0].l[0];
+$('dh').textContent=by[b][1]+'が母語の人から見た距離';$('ds').textContent=`近いのは${R.slice(0,3).map(x=>x.l[1]).join('、')}。遠いのは${R.slice(-2).reverse().map(x=>x.l[1]).join('、')}。`;
+const s=$('rad'),w=s.clientWidth||340,h=Math.min(460,w),cx=w/2,cy=h/2,mr=h/2-26,rr=v=>(w<420?46:58)+(mr-(w<420?46:58))*v/100,fs=w<420?12.5:14;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.height=h+'px';
+let g=[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${rr(v)}" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="${cx}" y="${cy-rr(v)-3}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${v}</text>`).join('');
+const P=R.map((x,i)=>{const a=(i*137.5+20)*Math.PI/180;return{x:cx+rr(x.v)*Math.cos(a),y:cy+rr(x.v)*Math.sin(a),l:x.l}}),bn=by[b][1],B=[[cx-bn.length*fs/2-6,cy-14,cx+bn.length*fs/2+6,cy+14],...[25,50,75,100].map(v=>[cx-11,cy-rr(v)-15,cx+11,cy-rr(v)-1]),...P.map(p=>[p.x-7,p.y-7,p.x+7,p.y+7])],hit=q=>B.reduce((n,z)=>n+(q[0]<z[2]&&q[2]>z[0]&&q[1]<z[3]&&q[3]>z[1]?1:0),0)+(q[0]<0||q[2]>w?4:0)+(q[1]<0||q[3]>h?4:0);
+P.forEach(p=>{const n=p.l[1].length*fs;let z,m=99;[[p.x+10,p.y],[p.x-10-n,p.y],[p.x-n/2,p.y+16],[p.x-n/2,p.y-16],[p.x+4,p.y+15],[p.x-n-2,p.y+15],[p.x+4,p.y-15],[p.x-n-2,p.y-15]].forEach(q=>{const k=[q[0],q[1]-fs/2,q[0]+n,q[1]+fs/2],v=hit(k);if(v<m){m=v;z=k}});B.push(z);p.t=z});
+g+=P.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="var(--${p.l[2]})" stroke-width="${p.l[0]==dt?3:1}" opacity="${p.l[0]==dt?.9:.3}"/>`).join('')+P.map(p=>`<g data-d="${p.l[0]}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${p.l[0]==dt?9:6.5}" fill="var(--${p.l[2]})" stroke="var(--soft)" stroke-width="2"/><text x="${p.t[0]}" y="${p.t[3]-fs*.12}" font-size="${fs}" font-weight="700" stroke="var(--soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${p.l[1]}</text></g>`).join('')+`<rect x="${cx-bn.length*fs/2-9}" y="${cy-14}" width="${bn.length*fs+18}" height="28" rx="6" fill="var(--ink)"/><text x="${cx}" y="${cy+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="900" style="fill:var(--bg)">${bn}</text>`;s.innerHTML=g;
+const X=R.find(x=>x.l[0]==dt),t=X.l,G=gram(b,dt),sm=G.filter(q=>q[1]==0).map(q=>q[0]),df=G.filter(q=>q[1]>0).map(q=>q[0]),d=X.d;
+$('wh').textContent=`${bn}から${t[1]}へ：距離${Math.round(X.v)}`;
+const tx=[d[0]==0?'同じ語派の兄弟です。':d[0]<1?'同じ語族ですが、語派が違います。':'語族が違います。',d[1]==0?`どちらも${t[6]}を使います。`:d[1]<1?(t[6]=='漢字'||by[b][6]=='漢字'?'漢字を共有しますが、字体や読みが違います。':`${t[6]}を覚えます。形の似た字もあります。`):`${t[6]}を新しく覚えます。`,(sm.length?`${sm.join('、')}は同じ型。`:'')+(df.length?`${df.join('、')}が違います。`:''),`${t[1]}の音のうち、およそ${Math.round(d[3]*100)}%が${bn}にありません。`+(dt=='zh'?'声調も加わります。':''),d[4]<=.3?'形の似た語がとても多くあります。':d[4]<=.6?'共通の由来を持つ語の層があります。':d[4]<1?'借用語などの一部が共通します。':'共通する語はごくわずかです。'];
+$('why').innerHTML=DC.map((c,i)=>`<div><b>${c}</b><span>${tx[i]}</span></div>`).join('');
+$('dtb').innerHTML='<div class="h" style="text-align:left">近い順</div>'+DC.map(c=>`<div class="h">${c}</div>`).join('')+'<div class="h">距離</div>'+R.map(x=>`<button data-d="${x.l[0]}" aria-pressed="${x.l[0]==dt}" class="${x.l[2]}"><span class="dot">${x.l[1]}</span></button>`+x.d.map((v,i)=>{const q=Math.round(v*100);return DW[dm][i]?`<div style="background:color-mix(in oklab,#1757ac ${q}%,light-dark(#dfeafa,#26303d));color:${q>74?'#fff':'var(--ink)'}">${q}</div>`:'<div style="color:var(--sub)">–</div>'}).join('')+`<div class="t">${Math.round(x.v)}</div>`).join('');
+$('fsi').innerHTML=b=='en'?`<h3>英語話者の実測：仕事で使える水準までの授業時間</h3><div style="max-width:640px;margin-top:10px">${bars(HR,v=>v.toLocaleString()+'時間',2200)}</div><p class="note">米国務省の研修機関による、外交官の授業時間の目安です。設計点で上位のトルコ語やインドネシア語より、英語と語彙の近いフランス語やイタリア語のほうが短く済みます。</p>`:'';
+document.querySelectorAll('#dtabs [data-b]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.b==b));document.querySelectorAll('[data-w]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.w==dm))};
+$('dtabs').innerHTML=L.map(l=>`<button data-b="${l[0]}">${l[1]}</button>`).join('');$('dms').innerHTML=Object.keys(DW).map(k=>`<button data-w="${k}">${k}</button>`).join('');
+$('dtabs').onclick=e=>{const k=e.target.dataset.b;if(k){cur=vk=k;dt=null;one();snd();dist();env()}};$('dms').onclick=e=>{if(e.target.dataset.w){dm=e.target.dataset.w;dist()}};
+for(const q of['rad','dtb'])$(q).addEventListener('click',e=>{const k=e.target.closest('[data-d]')?.dataset.d;if(k){dt=k;dist()}});
+$('ev').innerHTML=`<div><h3>話者の数の割にWebで多いのは、ドイツ語、イタリア語、日本語</h3>${bars(PC,v=>v.toFixed(1),4.5)}</div><div><p>Webサイト全体に占める割合（%）を、話者1億人あたりに直した値です。実際の割合は英語49.4%、日本語4.8%、中国語1.2%。日本語は話者の数の割に多くの文章をWebに残しています。中国語はアプリの中の発信が数えられにくい点に注意が必要です。ヒンディー語、スワヒリ語、アムハラ語は統計の一覧にありません。</p></div>`;
+$('rom').innerHTML=[['it',94.5],['pt',75.8],['es',66.9],['fr',28]].map(([k,v])=>`<div class="bar o"><span>${by[k][1]}</span><div><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join('');
+const CR=[['アラビア語/から直接','h の音が残る','tr sw'],['地中海を/通る','トルコ語の v が f に変わる','it fr es pt de'],['オランダ語/koffie','o の母音に変わる','en ru id ja'],['英語など/から','各言語の音に当てはめる','hi ko zh']];
+const cof=()=>{const c=k=>`var(--${by[k][2]})`,w=k=>CF[k][0]+(CF[k][1]?' '+CF[k][1]:'');sank('sk6','t6',[[['A','qahwa/アラビア語'],['B','発祥地/の語']],[...CR.map((r,i)=>['R'+i,r[0]]),['R9','エチオピア']],[...CR.flatMap(r=>r[2].split(' ')),'am'].map(k=>[k,CF[k][0]+'/'+by[k][1]])],[...CR.flatMap((r,i)=>r[2].split(' ').flatMap(k=>{const t=`<b>${w(k)}（${by[k][1]}）</b><br>${r[0].replace('/','')}：${r[1]}`;return[['A','R'+i,1,c(k),t],['R'+i,k,1,c(k),t]]})),['B','R9',1,c('am'),'<b>ቡና buna（アムハラ語）</b><br>qahwa とは別の語'],['R9','am',1,c('am'),'<b>ቡና buna（アムハラ語）</b><br>qahwa とは別の語']],660,'帯に触れるか、タップすると音の変わり方が出ます。',{mg:26,mr:104})};
+
+// 気候と地域
+const EV={en:[['半島と海峡','征服と統治'],['大西洋の風','航海と植民'],'北海に近い島国。ゲルマン語派の移住の後、北欧の人々と、フランス語を話すノルマン人の支配を受けました。','justice、beef（フランス語）、sky、they（北欧の言葉）、pyjamas（ヒンディー語など）'],
+zh:[['川の平野','征服と統治'],['雨の多い農耕地','農耕の拡大'],'黄河の平野から、統一王朝とともに南の稲作地帯へ広がりました。漢字は発音の違う地域をつなぐ役割も果たしました。','佛、菩萨（サンスクリット）、葡萄（中央アジア）'],
+hi:[['草原とサバンナ','騎馬と牧畜の移動'],['乾燥地の道','征服と統治'],'祖先の言葉は、北西の乾いた回廊から来たと考えられています。後に同じ方角から、ペルシア語を使う王朝が入りました。','किताब kitāb（本、アラビア語）、शहर śahar（都市、ペルシア語）'],
+es:[['地中海','征服と統治'],['大西洋の風','航海と植民'],'ローマの支配でラテン語が入り、約800年のイスラム勢力の時代にアラビア語が加わりました。その後、貿易風に乗って中南米へ渡ります。','azúcar（砂糖、アラビア語）、chocolate（ナワトル語）'],
+ar:[['乾燥地の道','交易'],['乾燥地の道','宗教と文字'],'オアシスを結ぶ隊商路で育ち、7世紀以降のイスラムの拡大とともに、西アジアから北アフリカの乾燥地帯に沿って広がりました。','بستان bustān（庭園、ペルシア語）、فندق funduq（宿、ギリシャ語）'],
+fr:[['地中海','征服と統治'],['大西洋の風','航海と植民'],'ローマの支配で入ったラテン語が、北から来たゲルマン系の人々の言葉と混ざりました。','guerre（戦争、ゲルマン語）、café（アラビア語から）'],
+pt:[['地中海','征服と統治'],['大西洋の風','航海と植民'],'大西洋に面した西の端。風と海流を利用した航海で、ブラジル、アフリカ、アジアへ渡りました。','açúcar（砂糖、アラビア語）、abacaxi（パイナップル、トゥピ語）'],
+id:[['季節風の海','交易'],['季節風の海','宗教と文字'],'季節風を待つ商人が集まるマラッカ海峡の港で、マレー語が共通語になりました。それが今のインドネシア語の土台です。','bahasa（言語、サンスクリット）、kitab（聖典、アラビア語）、buku（本、オランダ語）'],
+ru:[['川の平野','交易'],['川の平野','宗教と文字'],'森と平野を流れる川が、北欧と黒海を結ぶ道でした。南からキリスト教と文字が、草原からはテュルク系の言葉が入りました。','деньги（お金、テュルク系）、чай（茶、中国語から）'],
+de:[['川の平野','交易'],['川の平野','宗教と文字'],'ライン川とドナウ川がローマとの境でした。境を越えて、建物や道の言葉がラテン語から入りました。','Fenster（窓、ラテン語）、Straße（道、ラテン語）'],
+ja:[['雨の多い農耕地','農耕の拡大'],['半島と海峡','宗教と文字'],'稲作とともに朝鮮半島から渡ったとする説が有力です。海が隔てたため征服による入れ替わりは少なく、漢字や仏教の言葉は選んで取り入れる形になりました。','漢語の多く（中国語）、パン（ポルトガル語）、コーヒー（オランダ語）'],
+sw:[['季節風の海','交易'],['草原とサバンナ','農耕の拡大'],'アフリカ内陸から来たバントゥー系の言葉が、季節風の交易でアラビア語と出会いました。名前もアラビア語の「海岸」に由来します。','kitabu（本、アラビア語）、meza（机、ポルトガル語）'],
+tr:[['草原とサバンナ','騎馬と牧畜の移動'],['乾燥地の道','宗教と文字'],'モンゴル周辺から、東西に続く草原を馬で移動し、11世紀にアナトリアへ入りました。途中でイスラムの言葉を取り込みます。','kitap（本、アラビア語）、şehir（都市、ペルシア語）、kuaför（美容師、フランス語）'],
+ko:[['雨の多い農耕地','農耕の拡大'],['半島と海峡','宗教と文字'],'大陸と陸続きの半島で、中国から漢字と仏教を早くに受け入れ、日本へ渡す役割も担いました。','漢字語の多く（中国語）、빵 ppang（パン、ポルトガル語から日本語経由）'],
+am:[['高地','宗教と文字'],['高地','征服と統治'],'険しい高原が外からの征服を防ぎ、古い文字とキリスト教の伝統が残りました。動詞を最後に置く並びは、周りのクシ系の言葉の影響とする説があります。','宗教の言葉の多く（古典ゲエズ語）'],
+it:[['地中海','征服と統治'],null,'ローマの言葉が元の土地で育った言語です。地中海の港が、東方の品物と名前の入り口になりました。','zucchero（砂糖、アラビア語）、magazzino（倉庫、アラビア語）']};
+const EN=['季節風の海','大西洋の風','地中海','半島と海峡','川の平野','雨の多い農耕地','草原とサバンナ','乾燥地の道','高地'],FC=['交易','航海と植民','征服と統治','宗教と文字','農耕の拡大','騎馬と牧畜の移動'];
+const env=()=>{const l=by[cur],E=EV[cur],O='id sw pt es fr it en de ru ar am zh ja ko hi tr'.split(' '),K=[];
+O.forEach(k=>EV[k].slice(0,2).filter(Boolean).forEach(([a,b])=>{const c=k==cur?`var(--${l[2]})`:'var(--minus)',t=`<b>${by[k][1]}</b><br>${a} → ${b}`;K.push(['E'+a,'F'+b,1,c,t],['F'+b,k,1,c,t])}));
+sank('sk4','t4',[EN.map(x=>['E'+x,x]),FC.map(x=>['F'+x,x]),O.map(k=>[k,by[k][1]])],K,560,'帯に触れるか、タップすると言語ごとの流れが出ます。');
+$('sk4').querySelectorAll('path').forEach((p,i)=>p.setAttribute('fill-opacity',K[i][3].includes('minus')?.28:.95));
+$('eh').textContent=l[1]+'に流れ込んだもの';const R=E.slice(0,2).filter(Boolean),u=x=>[...new Set(x)].join('、');
+$('ew').innerHTML=[['環境',u(R.map(x=>x[0]))],['運んだ力',u(R.map(x=>x[1]))],['背景',E[2]],['入った語',E[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e==cur))};
+$('etabs').innerHTML=L.map(l=>`<button data-e="${l[0]}">${l[1]}</button>`).join('');
+$('etabs').onclick=e=>{const k=e.target.dataset.e;if(k){cur=vk=k;dt=null;one();snd();dist();env()}};
+const LA={en:52,zh:34,hi:27,es:40,ar:25,fr:48,id:0,ru:56,ja:37,ko:37.5,de:52,it:43,pt:39,tr:39,sw:6.5,am:10},EU='en de es fr it pt ru'.split(' ');let lx=0;
+const lat=()=>{const ks=Object.keys(LA).filter(k=>!lx||!EU.includes(k));plot('lat',{ks,x:k=>LA[k],y:k=>PH[k][3]+PH[k][4],a:[-4,61],b:[1,8.8],xt:[0,15,30,45,60],yt:[2,4,6,8],u:'',xl:'緯度（度） →',yl:'↑ 1音節に並ぶ子音の最大数'});
+$('lf').innerHTML=(lx?[['関係は消える','順位相関は −0.17。欧州の外では、緯度の高い日本語や韓国語も子音をほとんど重ねません。'],['見かけの相関の典型','欧州の7言語はすべて同じ印欧語族で、場所も近い。気候の効果ではなく、兄弟と隣人が似ているだけの可能性が高いことになります。']]:[['一見、はっきりした関係がある','順位相関は 0.80。ロシア語、ドイツ語、英語、フランス語が右上に並び、寒い土地ほど子音が重なるように見えます。'],['しかし、右上はすべて欧州の言語','「欧州の7言語を除く」を押すと、この関係がどうなるか確かめられます。']]).map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l==lx))};
+$('lm').onclick=e=>{if(e.target.dataset.l){lx=+e.target.dataset.l;lat()}};
+const all=()=>{cof();snd();dist();env();lat();scat();one();fam()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({W,cur,mode,th,vk,dm,dt,lx,sg}));
+const start=d=>{if(d?.W?.length==6)W=d.W;if(by[d?.cur])cur=d.cur;if(d?.lx)lx=1;if(SMP[d?.sg])sg=d.sg;if(DW[d?.dm])dm=d.dm;if(by[d?.dt])dt=d.dt;if(SM[d?.mode])mode=d.mode;if(TH[d?.th])th=d.th;if(PH[d?.vk]||d?.vk=='all')vk=d.vk;calc();all()};
+hot?.ready?hot.ready(start):start(hot?.data);
+let lw=innerWidth;const ro=new ResizeObserver(()=>{if(document.body.clientWidth!=lw){lw=document.body.clientWidth;all()}});ro.observe(document.body);
+}</script></body></html>
